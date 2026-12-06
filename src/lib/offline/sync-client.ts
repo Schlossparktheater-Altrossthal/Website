@@ -199,6 +199,11 @@ export class SyncClient {
     const handler = (event: MessageEvent) => {
       const { data } = event;
 
+      // Only our own service worker / page may trigger a sync, never a foreign frame.
+      if (event.origin && event.origin !== window.location.origin) {
+        return;
+      }
+
       if (!data || typeof data !== "object") {
         return;
       }
