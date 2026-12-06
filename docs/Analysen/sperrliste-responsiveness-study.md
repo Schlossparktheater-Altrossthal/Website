@@ -103,5 +103,4 @@ Der Einstieg in die Sperrliste erfolgt über zwei Registerkarten, die dank `over
 ### Dokumentation & Übergabe
 
 - Die Figma-Frames enthalten eine „Dev Ready“-Seite mit roten Messlinien. Für jede Komponente sind Token-Namen, Tailwind-Klassen sowie min-/max-Werte in Notizen dokumentiert.
-- Im Repository ergänzt `docs/layout-tokens-sperrliste.json` (siehe Figma-Verlinkung) die maschinenlesbare Exportdatei. Diese wird künftig in das automatisierte Token-Script (`pnpm design-system:tokens`) eingehängt.
 - QA-Checkliste erweitert: Prüfschritt 4 („Visuelle Regression“) verlangt Screenshots der Kennzahlen-Karten in den Breakpoints 375 px, 834 px, 1280 px und Abgleich der Höhen mit den oben genannten Sollwerten.
