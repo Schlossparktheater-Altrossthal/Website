@@ -13,10 +13,11 @@ const SKRIPT = "/mitglieder/produktionen/stueck?ansicht=skript";
 const LINES = 80;
 
 /** Zweite Person in eigenem Kontext (eigene Session, wie ein zweites Gerät). */
-async function openAs(browser: Browser, role: string, mobile: boolean) {
+async function openAs(browser: Browser, role: string) {
   const context = await browser.newContext({
-    viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 900 },
-    ...(mobile ? { isMobile: true, hasTouch: true } : {}),
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
   });
   const response = await context.request.get(`/api/dev/screenshot-session?role=${role}&mode=json`, {
     headers: E2E_LOGIN_SECRET ? { "x-e2e-login-secret": E2E_LOGIN_SECRET } : {},
@@ -115,7 +116,7 @@ test.describe("als admin", () => {
     const versionId = new URL(page.url()).searchParams.get("fassung") ?? "";
     expect(versionId).not.toBe("");
 
-    const ownerContext = await openAs(browser, "owner", true);
+    const ownerContext = await openAs(browser, "owner");
     const follower = await ownerContext.newPage();
     follower.on("pageerror", (error) => errors.push(error.message));
     try {

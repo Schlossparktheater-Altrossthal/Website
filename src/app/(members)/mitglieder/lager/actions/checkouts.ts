@@ -171,7 +171,7 @@ export async function addToCheckoutAction(
       const existing = await tx.inventoryCheckoutLine.findUnique({
         where: { checkoutId_assetId: { checkoutId, assetId } },
       });
-      let lineQuantity = amount;
+      let lineQuantity: number;
       if (existing) {
         if (asset.kind !== "bulk" && existing.returnedQuantity < existing.quantity) {
           return {

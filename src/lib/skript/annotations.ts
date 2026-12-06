@@ -180,7 +180,6 @@ export function resolveAnnotations(
     if (block) {
       const unchanged =
         annotation.versionId === versionId || plainBlockText(block.parts) === annotation.blockText;
-      const sign = signOf(annotation.sign);
       const located = isPointAnchor(annotation)
         ? locateSignPoint(block.parts, annotation)
         : locateQuote(block.parts, annotation);
