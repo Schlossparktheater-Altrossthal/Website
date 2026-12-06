@@ -25,7 +25,7 @@ flowchart LR
     User --- Avail[Verfügbarkeit / Sperrliste]
     Show --- Stueck[Character, Scene, Casting]
     Show --- Proben[CalendarEvent, EventParticipant, Duty]
-    Show --- Fin[FinanceBudget / FinanceEntry]
+    Show --- Fin[FinancePeriod / FinanceEntry]
     Show --- Onb[Invite, Onboarding, PhotoConsent]
     Dept((Department)) --- Stueck
     Dept --- DeptX[Tasks, Events, Docs, Permissions]
@@ -37,6 +37,65 @@ flowchart LR
 - **`ProductionMembership`** verbindet User und Show (n:m) und trägt Status sowie produktionsbezogene Rollen.
 - **`Department`** (Gewerk) ist produktionsunabhängig. Es hängt nur indirekt über `SceneBreakdownItem → Scene → Show` an einer Produktion.
 - Ohne Fremdschlüssel zu User oder Show: Singleton-Einstellungen (`*Settings` mit festen IDs wie `"default"` bzw. `"public"`), `InventoryProduct`, `InventoryAsset`, `Ticket`, `Announcement`, `Sync*` und die `Analytics*`-Tabellen.
+
+**Weitere Modelle** (ohne eigene Sektion in diesem Dokument; Felder siehe `prisma/schema.prisma`):
+
+- `BoxOfficeAccess`: Kartenbüro-Zugang ohne Konto (z. B. Sekretärin): persönlicher Link, befristet, sperrbar.
+- `CashCount`: Kassensturz der Abendkasse je Vorstellung: gezählt gegen erwartet (aus der Kartenbuchung).
+- `CostumePart`: Kostüm = Zusammenstellung aus Teilen; ein Teil kann in mehreren Kostümen vorkommen.
+- `DepartmentHandover`: „Feierabend“: Zusammenfassung der eigenen Arbeit für die Nächsten.
+- `DepartmentNotice`: Angepinnter Hinweis für das ganze Gewerk, bis jemand ihn erledigt.
+- `DepartmentVisit`: Letzter Besuch einer Person im Gewerk, für „Seit deinem letzten Besuch“.
+- `DirectionVisit`: Letzter Besuch im Regie-Dashboard je Produktion – für „neu seit letztem Besuch“.
+- `DirectionWish`: Wunsch des Regieteams an die Probenplanung, z. B. „Szene 4+5 vor dem 12.6. durchlaufen“.
+- `DirectionWishMessage`: Verlauf eines Wunsches: Antworten und Statuswechsel (`status` gesetzt).
+- `DirectionWishPerson`: Im Wunsch erwähnte Personen (Bezug, keine Empfänger).
+- `DirectionWishScene`: Bezug eines Wunsches auf Szenen.
+- `DirectionWishTarget`: Empfänger eines Wunsches (docs/seiten/dashboard.md): Planung, Gewerk, Figur oder Person, jeweils mit eigenem Status. `DirectionWish.status` fasst die Empfänger zusammen.
+- `EventBlockScene`: Szenen, die ein Durchlauf abdeckt (ohne eigene Einladung – die regeln die Zielgruppen).
+- `EventMedia`: Datei zu einem Termin (Probenfoto, Sprachmemo, Musik, Dokument). Die Bytes liegen im Objektspeicher (S3/RustFS) unter `storageKey`, Plan docs/Plan/probenablauf-medien-plan.md.
+- `EventNoteAssignee`: Zuständig für eine Aufgabe aus dem Protokoll: genau eins von Person, Figur oder Gewerk; jede Zuständigkeit hakt für sich ab.
+- `ExpenseClaim`: Auslage eines Mitglieds: Gewerk prüft sachlich, Kassenwart erstattet und bucht.
+- `FreeTicketAllowance`: Abweichendes Freikarten-Kontingent einer Person.
+- `InventoryProductFile`: Datei-Anhang zu einem Merkmal vom Typ `file` eines Artikeltyps. Die Metadaten stehen als `{ id, name, mime, size }` in `InventoryProduct.specs`, die Bytes liegen hier.
+- `MailOutbox`: Warteschlange und Protokoll aller ausgehenden Mails. Inhalte werden nach 30 Tagen geleert, die Zeile bleibt für Status und Statistik.
+- `MemberWishNote`: Interne Notiz der Verantwortlichen zu den Wünschen einer Person für eine Produktion (z. B. „im Gespräch: lieber kleinere Rolle“). Für die Person selbst nicht sichtbar.
+- `ObjectCharacter`: Objekt einer Rolle (Requisite in der Hand, Kostüm der Rolle).
+- `ObjectScene`: Objekt in einer Szene; `note` z. B. Position („Tisch links“) oder „bleibt stehen“.
+- `PerformanceTicketing`: Kapazität und Kontingente einer Vorstellung (CalendarEvent mit kind PERFORMANCE).
+- `ProductionObject`: Ausstattungsstück einer Produktion: Requisite, Bühnenbild-Element, Kostüm oder Kostümteil. Ein Objekt hängt an beliebig vielen Szenen und hat genau eine Karte im Board des zuständigen Gewerks.
+- `ProductionObjectPhoto`
+- `RecipeImage`: Bild zu einem Rezept – übernommen von der Quellseite oder selbst hochgeladen, immer mit Quellenangabe. Das erste Bild (sortOrder) ist das Titelbild.
+- `Reservation`: Eine Buchung auf einen Namen mit einem QR-Code für alle Karten.
+- `ReservationCheckIn`: Einlass-Protokoll; clientMutationId macht gepufferte Offline-Check-ins idempotent.
+- `ReservationItem`
+- `SceneRequirement`: Anforderung aus einer Szene (Regie/Planung); das Gewerk entscheidet im Eingang.
+- `ScriptAnnotation`: Markierung oder Notiz einer Person am Skript (zunächst privat, E8). Hängt an `lineageId`, damit sie in neue Fassungen mitwandert; `versionId`/`blockId` = zuletzt bestätigter Platz.
+- `ScriptBlock`: Absatz: Replik oder Anweisung. `lineageId` bleibt über Fassungen gleich (Kommentare hängen daran).
+- `ScriptBlockRole`: Replik → Rolle(n); gemeinsame Repliken („Atreju/Bastian“) haben mehrere.
+- `ScriptExportPreset`
+- `ScriptGroupRule`: Wer gehört zu einer Gruppenrolle: ohne Szene/Absatz = Grundliste, sonst Ausnahme. Vorrang: Absatz (`lineageId`) vor Szene (`sceneKey`) vor Grundregel.
+- `ScriptGroupSetRule`: Wie `ScriptGroupRule`, aber mit einer ganzen Personengruppe als Mitglied.
+- `ScriptLearnCard`: Lernstand eines Abschnitts (docs/seiten/produktionen.md): Person × Rolle × Absatz-Linie × Abschnittsnummer. Felder `stability` … `lastReview` = FSRS-Zustand (ts-fsrs).
+- `ScriptLearnProfile`: Persönliche Lern-Einstellungen, die geräteübergreifend gelten.
+- `ScriptLearnReview`: Protokoll einer Abfrage (Grundlage für Wochenziel und Statistik).
+- `ScriptPendingImport`: Hochgeladenes PDF, das der Parser (noch) nicht lesen konnte. Bleibt erhalten, bis es nach einer Parser-Anpassung erneut eingelesen oder verworfen wird.
+- `ScriptReaderState`: Gespeicherte PDF-Zusammenstellung (docs/Plan/skript-auswertungen-plan.md, Phase 4): `shared` = für alle im Stück (nur Skript-Verwalter), sonst nur für die Person. Persönlicher Stand des Skript-Lesers je Person und Stück (Ansicht + eigene Rollen), damit Handy und Laptop gleich aussehen (docs/Plan/skript-ansicht-plan.md, Phase 5).
+- `ScriptRole`: Rolle im Skript eines Stücks; `aliases` sind bestätigte Schreibweisen (normalisiert).
+- `ScriptRoleLink`: Skript-Rolle → Stück-Rolle(n). Ersetzt die Namensgleichheit, sobald `ScriptRole.linkedAt` gesetzt ist.
+- `ScriptRoleMerge`
+- `ScriptRoleSet`: Benannte Personengruppe im Skript („Jugendliche“, „Händler“) – docs/Plan/gruppen-plan.md. Wird in Gruppenregeln als Ganzes gewählt und erst beim Auflösen zu ihren Rollen.
+- `ScriptRoleSetMember`
+- `ScriptScene`: Szene innerhalb einer Fassung (unabhängig von `Scene`).
+- `ScriptSceneLink`: Skript-Szene (über `ScriptScene.sceneKey`) → Szene im Stück; `sceneId` leer = bewusst ignoriert.
+- `ScriptSession`: Aufnahme beim Mitlesen (docs/Plan/skript-mitlesen-plan.md, E10–E12). `group` startet die Führung, Messpunkte schreibt der Realtime-Server; `private` zeichnet nur die eigene Stelle auf und ist nur für den Besitzer sichtbar.
+- `ScriptSessionSample`: Messpunkt einer Aufnahme (~alle 5 s): Live- bzw. eigene Stelle auf der Achse (live/axis.ts).
+- `ScriptVersion`: Eine Fassung des Skripts („Stand 15.6.26“), eingelesen aus dem PDF der Regie.
+- `TaskActivity`: Verlauf einer Karte bzw. eines Ausstattungsstücks (docs/seiten/gewerke.md).
+- `TaskChecklistItem`: Checkliste einer Karte (Fertigungsschritte).
+- `TicketCategory`: Kartenart einer Produktion (Erwachsene, Kinder …), frei bearbeitbar.
+- `TicketingSettings`: Kartenverkauf einer Produktion: an/aus, Haltezeit unbestätigter Buchungen, Freikarten.
+- `WaitlistEntry`
 
 ## ER-Diagramme
 
@@ -194,12 +253,13 @@ Fristen im Produktionsplan rechnet `src/lib/planning/schedule.ts` (Anker + Offse
 
 `mermaid
 erDiagram
-    Show ||--o{ FinanceBudget : ""
-    Show ||--o{ FinanceEntry : ""
-    FinanceBudget |o--o{ FinanceEntry : ""
-    FinanceEntry ||--o{ FinanceAttachment : "Belege"
+    Show |o--o{ FinancePeriod : ""
+    FinancePeriod ||--o{ FinanceEntry : ""
+    FinanceFund ||--o{ FinanceEntry : "Konto / Kasse"
+    FinanceCategory |o--o{ FinanceEntry : ""
+    FinanceEntry ||--o{ FinanceReceipt : "Belege"
     FinanceEntry ||--o{ FinanceLog : "Statusverlauf"
-    User ||--o{ FinanceEntry : "erstellt / genehmigt / ausgelegt"
+    User ||--o{ FinanceEntry : "erstellt"
     User |o--o{ FinanceLog : "geändert von"
     User ||--o{ MemberMeasurement : "Maße"
     User ||--o{ MemberSize : "Größen"
@@ -323,7 +383,6 @@ python3 scripts/gen-datamodel-doc.py > /tmp/ref.md
 | `sessions`                        | → `Session[]`                  |                                                                                          |
 | `eventParticipations`             | → `EventParticipant[]`         |                                                                                          |
 | `availability`                    | → `Availability[]`             |                                                                                          |
-| `tasks`                           | → `Task[]` (Modell entfernt)   | @relation("TaskAssignee")                                                                |
 | `eventNotesWritten`               | → `EventNote[]`                | @relation("EventNoteAuthor")                                                             |
 | `eventTasksAssigned`              | → `EventNote[]`                | @relation("EventNoteAssignee")                                                           |
 | `availabilityDays`                | → `AvailabilityDay[]`          | New availability relations                                                               |
@@ -378,8 +437,6 @@ python3 scripts/gen-datamodel-doc.py > /tmp/ref.md
 | `issuesUpdated`                   | → `Issue[]`                    | @relation("IssueUpdatedBy")                                                              |
 | `issueComments`                   | → `IssueComment[]`             | @relation("IssueCommentAuthor")                                                          |
 | `financeEntriesCreated`           | → `FinanceEntry[]`             | @relation("FinanceEntryCreatedBy")                                                       |
-| `financeEntriesApproved`          | → `FinanceEntry[]`             | @relation("FinanceEntryApprovedBy")                                                      |
-| `financeEntriesPaidFor`           | → `FinanceEntry[]`             | @relation("FinanceEntryMemberPaidBy")                                                    |
 | `financeLogsAuthored`             | → `FinanceLog[]`               | @relation("FinanceLogChangedBy")                                                         |
 | `finalRehearsalDutiesAssigned`    | → `FinalRehearsalDuty[]`       | @relation("FinalRehearsalDutyAssignee")                                                  |
 | `finalRehearsalDutiesCreated`     | → `FinalRehearsalDuty[]`       | @relation("FinalRehearsalDutyCreatedBy")                                                 |
@@ -521,8 +578,7 @@ python3 scripts/gen-datamodel-doc.py > /tmp/ref.md
 | `status`                  | `ProductionStatus` (enum)     | @default(planning)                                              |
 | `statusChangedAt`         | `DateTime?`                   |                                                                 |
 | `archivedAt`              | `DateTime?`                   |                                                                 |
-| `finance`                 | → `FinanceEntry[]`            |                                                                 |
-| `budgets`                 | → `FinanceBudget[]`           |                                                                 |
+| `financePeriod`           | → `FinancePeriod?`            |                                                                 |
 | `characters`              | → `Character[]`               |                                                                 |
 | `scenes`                  | → `Scene[]`                   |                                                                 |
 | `acts`                    | → `ShowAct[]`                 |                                                                 |
@@ -898,7 +954,6 @@ python3 scripts/gen-datamodel-doc.py > /tmp/ref.md
 | `template`             | → `DepartmentTemplate`      | @relation(fields: [templateId], references: [id], onDelete: Restrict) |
 | `memberships`          | → `DepartmentMembership[]`  |                                                                       |
 | `breakdownItems`       | → `SceneBreakdownItem[]`    |                                                                       |
-| `tasks`                | → `DepartmentTask[]`        |                                                                       |
 | `boardColumns`         | → `DepartmentBoardColumn[]` |                                                                       |
 | `permissions`          | → `DepartmentPermission[]`  |                                                                       |
 | `events`               | → `CalendarEvent[]`         |                                                                       |
@@ -1617,97 +1672,179 @@ python3 scripts/gen-datamodel-doc.py > /tmp/ref.md
 
 ## Finanzen
 
+### `FinanceFund`
+
+> Geldtopf (z. B. Förderverein, Schule, Barkasse), wird getrennt geführt.
+
+| Feld          | Typ                      | Attribute / Beschreibung              |
+| ------------- | ------------------------ | ------------------------------------- |
+| `id`          | `String`                 | @id @default(cuid())                  |
+| `name`        | `String`                 | @unique                               |
+| `description` | `String?`                |                                       |
+| `kind`        | `FinanceFundKind` (enum) | @default(bank)                        |
+| `sortOrder`   | `Int`                    | @default(0)                           |
+| `archivedAt`  | `DateTime?`              |                                       |
+| `createdAt`   | `DateTime`               | @default(now())                       |
+| `updatedAt`   | `DateTime`               | @updatedAt                            |
+| `entries`     | → `FinanceEntry[]`       | @relation("FinanceEntryFund")         |
+| `transfersIn` | → `FinanceEntry[]`       | @relation("FinanceEntryTransferFund") |
+| `budgets`     | → `FinanceBudget[]`      |                                       |
+| `claims`      | → `ExpenseClaim[]`       |                                       |
+| `cashCounts`  | → `CashCount[]`          |                                       |
+
+### `FinancePeriod`
+
+> Abrechnungszeitraum mit eigenem Nummernkreis: eine Produktion oder „Allgemein“ je Jahr.
+
+| Feld            | Typ                        | Attribute / Beschreibung                                          |
+| --------------- | -------------------------- | ----------------------------------------------------------------- |
+| `id`            | `String`                   | @id @default(cuid())                                              |
+| `kind`          | `FinancePeriodKind` (enum) |                                                                   |
+| `showId`        | `String?`                  | @unique                                                           |
+| `year`          | `Int`                      |                                                                   |
+| `name`          | `String`                   |                                                                   |
+| `code`          | `String`                   | @unique                                                           |
+| `nextNumber`    | `Int`                      | @default(1)                                                       |
+| `lockedThrough` | `Int`                      | @default(0)                                                       |
+| `closedAt`      | `DateTime?`                |                                                                   |
+| `createdAt`     | `DateTime`                 | @default(now())                                                   |
+| `updatedAt`     | `DateTime`                 | @updatedAt                                                        |
+| `show`          | → `Show?`                  | @relation(fields: [showId], references: [id], onDelete: Restrict) |
+| `entries`       | → `FinanceEntry[]`         |                                                                   |
+| `budgets`       | → `FinanceBudget[]`        |                                                                   |
+| `claims`        | → `ExpenseClaim[]`         |                                                                   |
+
+- `@@index([kind, year])`
+
+### `FinanceCategory`
+
+| Feld         | Typ                          | Attribute / Beschreibung |
+| ------------ | ---------------------------- | ------------------------ |
+| `id`         | `String`                     | @id @default(cuid())     |
+| `name`       | `String`                     |                          |
+| `type`       | `FinanceCategoryType` (enum) |                          |
+| `sortOrder`  | `Int`                        | @default(0)              |
+| `archivedAt` | `DateTime?`                  |                          |
+| `createdAt`  | `DateTime`                   | @default(now())          |
+| `updatedAt`  | `DateTime`                   | @updatedAt               |
+| `entries`    | → `FinanceEntry[]`           |                          |
+| `budgets`    | → `FinanceBudget[]`          |                          |
+| `claims`     | → `ExpenseClaim[]`           |                          |
+
+- `@@unique([type, name])`
+
 ### `FinanceBudget`
 
-| Feld            | Typ                | Attribute / Beschreibung                                          |
-| --------------- | ------------------ | ----------------------------------------------------------------- |
-| `id`            | `String`           | @id @default(cuid())                                              |
-| `showId`        | `String`           |                                                                   |
-| `category`      | `String`           |                                                                   |
-| `plannedAmount` | `Float`            | @default(0)                                                       |
-| `currency`      | `String`           | @default("EUR")                                                   |
-| `notes`         | `String?`          |                                                                   |
-| `createdAt`     | `DateTime`         | @default(now())                                                   |
-| `updatedAt`     | `DateTime`         | @updatedAt                                                        |
-| `show`          | → `Show`           | @relation(fields: [showId], references: [id], onDelete: Restrict) |
-| `entries`       | → `FinanceEntry[]` |                                                                   |
+> Soll je Zeitraum, optional eingeschränkt auf Topf, Gewerk und Kategorie.
 
-- `@@index([showId, category])`
+| Feld           | Typ                  | Attribute / Beschreibung                                                |
+| -------------- | -------------------- | ----------------------------------------------------------------------- |
+| `id`           | `String`             | @id @default(cuid())                                                    |
+| `periodId`     | `String`             |                                                                         |
+| `fundId`       | `String?`            |                                                                         |
+| `departmentId` | `String?`            |                                                                         |
+| `categoryId`   | `String?`            |                                                                         |
+| `plannedCents` | `Int`                | @default(0)                                                             |
+| `notes`        | `String?`            |                                                                         |
+| `createdAt`    | `DateTime`           | @default(now())                                                         |
+| `updatedAt`    | `DateTime`           | @updatedAt                                                              |
+| `period`       | → `FinancePeriod`    | @relation(fields: [periodId], references: [id], onDelete: Restrict)     |
+| `fund`         | → `FinanceFund?`     | @relation(fields: [fundId], references: [id], onDelete: Restrict)       |
+| `department`   | → `Department?`      | @relation(fields: [departmentId], references: [id], onDelete: Restrict) |
+| `category`     | → `FinanceCategory?` | @relation(fields: [categoryId], references: [id], onDelete: Restrict)   |
+
+- `@@index([periodId])`
+- `@@index([departmentId])`
 
 ### `FinanceEntry`
 
-| Feld              | Typ                         | Attribute / Beschreibung                                                                             |
-| ----------------- | --------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `id`              | `String`                    | @id @default(cuid())                                                                                 |
-| `type`            | `FinanceType` (enum)        |                                                                                                      |
-| `kind`            | `FinanceEntryKind` (enum)   | @default(general)                                                                                    |
-| `status`          | `FinanceEntryStatus` (enum) | @default(draft)                                                                                      |
-| `title`           | `String`                    |                                                                                                      |
-| `description`     | `String?`                   |                                                                                                      |
-| `amount`          | `Float`                     |                                                                                                      |
-| `currency`        | `String`                    | @default("EUR")                                                                                      |
-| `category`        | `String?`                   |                                                                                                      |
-| `bookingDate`     | `DateTime`                  | @default(now())                                                                                      |
-| `dueDate`         | `DateTime?`                 |                                                                                                      |
-| `paidAt`          | `DateTime?`                 |                                                                                                      |
-| `invoiceNumber`   | `String?`                   |                                                                                                      |
-| `vendor`          | `String?`                   |                                                                                                      |
-| `memberPaidById`  | `String?`                   |                                                                                                      |
-| `donationSource`  | `String?`                   |                                                                                                      |
-| `donorContact`    | `String?`                   |                                                                                                      |
-| `tags`            | `Json?`                     |                                                                                                      |
-| `showId`          | `String`                    |                                                                                                      |
-| `budgetId`        | `String?`                   |                                                                                                      |
-| `visibilityScope` | `VisibilityScope` (enum)    | @default(finance)                                                                                    |
-| `createdById`     | `String`                    |                                                                                                      |
-| `approvedById`    | `String?`                   |                                                                                                      |
-| `approvedAt`      | `DateTime?`                 |                                                                                                      |
-| `createdAt`       | `DateTime`                  | @default(now())                                                                                      |
-| `updatedAt`       | `DateTime`                  | @updatedAt                                                                                           |
-| `show`            | → `Show`                    | @relation(fields: [showId], references: [id], onDelete: Restrict)                                    |
-| `budget`          | → `FinanceBudget?`          | @relation(fields: [budgetId], references: [id], onDelete: SetNull)                                   |
-| `createdBy`       | → `User`                    | @relation("FinanceEntryCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)      |
-| `approvedBy`      | → `User?`                   | @relation("FinanceEntryApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)     |
-| `memberPaidBy`    | → `User?`                   | @relation("FinanceEntryMemberPaidBy", fields: [memberPaidById], references: [id], onDelete: SetNull) |
-| `attachments`     | → `FinanceAttachment[]`     |                                                                                                      |
-| `logs`            | → `FinanceLog[]`            |                                                                                                      |
+> Kassenbuch-Zeile. Beträge immer positiv in Cent, Richtung über `type`. Festgeschriebene Buchungen (`number <= period.lockedThrough`) werden nur per Storno (`reversalOfId`) korrigiert.
 
-- `@@index([showId, status])`
-- `@@index([budgetId])`
-- `@@index([memberPaidById, bookingDate])`
+| Feld                 | Typ                         | Attribute / Beschreibung                                                                              |
+| -------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `id`                 | `String`                    | @id @default(cuid())                                                                                  |
+| `periodId`           | `String`                    |                                                                                                       |
+| `number`             | `Int`                       |                                                                                                       |
+| `fundId`             | `String`                    |                                                                                                       |
+| `transferFundId`     | `String?`                   |                                                                                                       |
+| `type`               | `FinanceEntryType` (enum)   |                                                                                                       |
+| `amountCents`        | `Int`                       |                                                                                                       |
+| `bookingDate`        | `DateTime`                  | @db.Date                                                                                              |
+| `description`        | `String`                    |                                                                                                       |
+| `counterparty`       | `String?`                   |                                                                                                       |
+| `categoryId`         | `String?`                   |                                                                                                       |
+| `departmentId`       | `String?`                   |                                                                                                       |
+| `objectId`           | `String?`                   |                                                                                                       |
+| `performanceEventId` | `String?`                   |                                                                                                       |
+| `source`             | `FinanceEntrySource` (enum) | @default(manual)                                                                                      |
+| `donorName`          | `String?`                   |                                                                                                       |
+| `donorAddress`       | `String?`                   |                                                                                                       |
+| `reversalOfId`       | `String?`                   | @unique                                                                                               |
+| `createdById`        | `String`                    |                                                                                                       |
+| `createdAt`          | `DateTime`                  | @default(now())                                                                                       |
+| `updatedAt`          | `DateTime`                  | @updatedAt                                                                                            |
+| `period`             | → `FinancePeriod`           | @relation(fields: [periodId], references: [id], onDelete: Restrict)                                   |
+| `fund`               | → `FinanceFund`             | @relation("FinanceEntryFund", fields: [fundId], references: [id], onDelete: Restrict)                 |
+| `transferFund`       | → `FinanceFund?`            | @relation("FinanceEntryTransferFund", fields: [transferFundId], references: [id], onDelete: Restrict) |
+| `category`           | → `FinanceCategory?`        | @relation(fields: [categoryId], references: [id], onDelete: Restrict)                                 |
+| `department`         | → `Department?`             | @relation(fields: [departmentId], references: [id], onDelete: Restrict)                               |
+| `object`             | → `ProductionObject?`       | @relation(fields: [objectId], references: [id], onDelete: SetNull)                                    |
+| `performanceEvent`   | → `CalendarEvent?`          | @relation(fields: [performanceEventId], references: [id], onDelete: SetNull)                          |
+| `reversalOf`         | → `FinanceEntry?`           | @relation("FinanceEntryReversal", fields: [reversalOfId], references: [id], onDelete: Restrict)       |
+| `reversedBy`         | → `FinanceEntry?`           | @relation("FinanceEntryReversal")                                                                     |
+| `createdBy`          | → `User`                    | @relation("FinanceEntryCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)       |
+| `claim`              | → `ExpenseClaim?`           |                                                                                                       |
+| `cashCount`          | → `CashCount?`              |                                                                                                       |
+| `receipts`           | → `FinanceReceipt[]`        |                                                                                                       |
+| `logs`               | → `FinanceLog[]`            |                                                                                                       |
 
-### `FinanceAttachment`
+- `@@unique([periodId, number])`
+- `@@index([fundId, bookingDate])`
+- `@@index([departmentId])`
+- `@@index([objectId])`
 
-| Feld        | Typ              | Attribute / Beschreibung                                          |
-| ----------- | ---------------- | ----------------------------------------------------------------- |
-| `id`        | `String`         | @id @default(cuid())                                              |
-| `entryId`   | `String`         |                                                                   |
-| `filename`  | `String`         |                                                                   |
-| `url`       | `String?`        |                                                                   |
-| `mimeType`  | `String?`        |                                                                   |
-| `size`      | `Int?`           |                                                                   |
-| `meta`      | `Json?`          |                                                                   |
-| `createdAt` | `DateTime`       | @default(now())                                                   |
-| `entry`     | → `FinanceEntry` | @relation(fields: [entryId], references: [id], onDelete: Cascade) |
+### `FinanceReceipt`
+
+> Beleg (Foto/PDF) zu einer Buchung oder Auslage, Bytes in der DB wie bei Ausstattungsfotos. `ocr` bleibt leer (Belegerkennung später).
+
+| Feld           | Typ               | Attribute / Beschreibung                                                                           |
+| -------------- | ----------------- | -------------------------------------------------------------------------------------------------- |
+| `id`           | `String`          | @id @default(cuid())                                                                               |
+| `entryId`      | `String?`         |                                                                                                    |
+| `claimId`      | `String?`         |                                                                                                    |
+| `data`         | `Bytes`           |                                                                                                    |
+| `filename`     | `String`          |                                                                                                    |
+| `mimeType`     | `String`          |                                                                                                    |
+| `size`         | `Int`             |                                                                                                    |
+| `ocr`          | `Json?`           |                                                                                                    |
+| `uploadedById` | `String?`         |                                                                                                    |
+| `createdAt`    | `DateTime`        | @default(now())                                                                                    |
+| `entry`        | → `FinanceEntry?` | @relation(fields: [entryId], references: [id], onDelete: Restrict)                                 |
+| `claim`        | → `ExpenseClaim?` | @relation(fields: [claimId], references: [id], onDelete: Cascade)                                  |
+| `uploadedBy`   | → `User?`         | @relation("FinanceReceiptUploadedBy", fields: [uploadedById], references: [id], onDelete: SetNull) |
 
 - `@@index([entryId])`
+- `@@index([claimId])`
 
 ### `FinanceLog`
 
-| Feld          | Typ                          | Attribute / Beschreibung                                                                     |
-| ------------- | ---------------------------- | -------------------------------------------------------------------------------------------- |
-| `id`          | `String`                     | @id @default(cuid())                                                                         |
-| `entryId`     | `String`                     |                                                                                              |
-| `changedById` | `String?`                    |                                                                                              |
-| `fromStatus`  | `FinanceEntryStatus?` (enum) |                                                                                              |
-| `toStatus`    | `FinanceEntryStatus` (enum)  |                                                                                              |
-| `note`        | `String?`                    |                                                                                              |
-| `createdAt`   | `DateTime`                   | @default(now())                                                                              |
-| `entry`       | → `FinanceEntry`             | @relation(fields: [entryId], references: [id], onDelete: Cascade)                            |
-| `changedBy`   | → `User?`                    | @relation("FinanceLogChangedBy", fields: [changedById], references: [id], onDelete: SetNull) |
+> Protokoll aller Änderungen an Buchungen und Auslagen.
+
+| Feld        | Typ               | Attribute / Beschreibung                                                             |
+| ----------- | ----------------- | ------------------------------------------------------------------------------------ |
+| `id`        | `String`          | @id @default(cuid())                                                                 |
+| `entryId`   | `String?`         |                                                                                      |
+| `claimId`   | `String?`         |                                                                                      |
+| `actorId`   | `String?`         |                                                                                      |
+| `action`    | `String`          |                                                                                      |
+| `data`      | `Json?`           |                                                                                      |
+| `createdAt` | `DateTime`        | @default(now())                                                                      |
+| `entry`     | → `FinanceEntry?` | @relation(fields: [entryId], references: [id], onDelete: Cascade)                    |
+| `claim`     | → `ExpenseClaim?` | @relation(fields: [claimId], references: [id], onDelete: Cascade)                    |
+| `actor`     | → `User?`         | @relation("FinanceLogActor", fields: [actorId], references: [id], onDelete: SetNull) |
 
 - `@@index([entryId])`
-- `@@index([changedById])`
+- `@@index([claimId])`
 
 ## Dateien, Issues, Aufgaben
 
@@ -1945,7 +2082,6 @@ Das Modell ist nicht mehr im Schema. Aufgaben eines Gewerks: `DepartmentTask`.
 | `calendarEvent`     | → `CalendarEvent?`              | @relation(fields: [calendarEventId], references: [id], onDelete: SetNull)                         |
 | `successors`        | → `MilestoneDependency[]`       | @relation("MilestoneDependencyFrom")                                                              |
 | `predecessors`      | → `MilestoneDependency[]`       | @relation("MilestoneDependencyTo")                                                                |
-| `tasks`             | → `DepartmentTask[]`            |                                                                                                   |
 | `reminders`         | → `MilestoneReminderDispatch[]` |                                                                                                   |
 
 - `@@index([showId, dueAt])`
@@ -2039,17 +2175,16 @@ Das Modell ist nicht mehr im Schema. Aufgaben eines Gewerks: `DepartmentTask`.
 
 > Spalte im Aufgaben-Board eines Gewerks. `status` bestimmt, welcher Aufgabenstatus daraus folgt (für Zähler und ältere Ansichten).
 
-| Feld           | Typ                  | Attribute / Beschreibung                                               |
-| -------------- | -------------------- | ---------------------------------------------------------------------- |
-| `id`           | `String`             | @id @default(cuid())                                                   |
-| `departmentId` | `String`             |                                                                        |
-| `name`         | `String`             |                                                                        |
-| `position`     | `Int`                | @default(0)                                                            |
-| `status`       | `TaskStatus` (enum)  | @default(doing)                                                        |
-| `createdAt`    | `DateTime`           | @default(now())                                                        |
-| `updatedAt`    | `DateTime`           | @updatedAt                                                             |
-| `department`   | → `Department`       | @relation(fields: [departmentId], references: [id], onDelete: Cascade) |
-| `tasks`        | → `DepartmentTask[]` |                                                                        |
+| Feld           | Typ                 | Attribute / Beschreibung                                               |
+| -------------- | ------------------- | ---------------------------------------------------------------------- |
+| `id`           | `String`            | @id @default(cuid())                                                   |
+| `departmentId` | `String`            |                                                                        |
+| `name`         | `String`            |                                                                        |
+| `position`     | `Int`               | @default(0)                                                            |
+| `status`       | `TaskStatus` (enum) | @default(doing)                                                        |
+| `createdAt`    | `DateTime`          | @default(now())                                                        |
+| `updatedAt`    | `DateTime`          | @updatedAt                                                             |
+| `department`   | → `Department`      | @relation(fields: [departmentId], references: [id], onDelete: Cascade) |
 
 - `@@index([departmentId, position])`
 
@@ -2185,33 +2320,28 @@ Das Modell ist nicht mehr im Schema. Aufgaben eines Gewerks: `DepartmentTask`.
 
 > Eintrag im Probenprotokoll: Notiz, Entscheidung oder Aufgabe (für Person, Figur oder Gewerk).
 
-| Feld               | Typ                    | Attribute / Beschreibung                                                                      |
-| ------------------ | ---------------------- | --------------------------------------------------------------------------------------------- |
-| `id`               | `String`               | @id @default(cuid())                                                                          |
-| `eventId`          | `String`               |                                                                                               |
-| `blockId`          | `String?`              |                                                                                               |
-| `type`             | `EventNoteType` (enum) | @default(NOTE)                                                                                |
-| `text`             | `String`               |                                                                                               |
-| `authorId`         | `String?`              |                                                                                               |
-| `assigneeUserId`   | `String?`              | Aufgabe: zuständig ist genau eins von Person, Figur (deren Besetzung) oder Gewerk.            |
-| `characterId`      | `String?`              |                                                                                               |
-| `departmentId`     | `String?`              |                                                                                               |
-| `departmentTaskId` | `String?`              | @unique Gewerk-Aufgaben liegen zusätzlich als Karte im Gewerk-Board.                          |
-| `dueAt`            | `DateTime?`            |                                                                                               |
-| `doneAt`           | `DateTime?`            |                                                                                               |
-| `createdAt`        | `DateTime`             | @default(now())                                                                               |
-| `updatedAt`        | `DateTime`             | @updatedAt                                                                                    |
-| `event`            | → `CalendarEvent`      | @relation(fields: [eventId], references: [id], onDelete: Cascade)                             |
-| `block`            | → `EventBlock?`        | @relation(fields: [blockId], references: [id], onDelete: SetNull)                             |
-| `author`           | → `User?`              | @relation("EventNoteAuthor", fields: [authorId], references: [id], onDelete: SetNull)         |
-| `assigneeUser`     | → `User?`              | @relation("EventNoteAssignee", fields: [assigneeUserId], references: [id], onDelete: SetNull) |
-| `character`        | → `Character?`         | @relation(fields: [characterId], references: [id], onDelete: SetNull)                         |
-| `department`       | → `Department?`        | @relation(fields: [departmentId], references: [id], onDelete: SetNull)                        |
-| `departmentTask`   | → `DepartmentTask?`    | @relation(fields: [departmentTaskId], references: [id], onDelete: SetNull)                    |
+| Feld         | Typ                     | Attribute / Beschreibung                                                                |
+| ------------ | ----------------------- | --------------------------------------------------------------------------------------- |
+| `id`         | `String`                | @id @default(cuid())                                                                    |
+| `eventId`    | `String`                |                                                                                         |
+| `blockId`    | `String?`               |                                                                                         |
+| `type`       | `EventNoteType` (enum)  | @default(NOTE)                                                                          |
+| `text`       | `String`                |                                                                                         |
+| `authorId`   | `String?`               |                                                                                         |
+| `dueAt`      | `DateTime?`             |                                                                                         |
+| `doneAt`     | `DateTime?`             |                                                                                         |
+| `editedAt`   | `DateTime?`             |                                                                                         |
+| `editedById` | `String?`               |                                                                                         |
+| `createdAt`  | `DateTime`              | @default(now())                                                                         |
+| `updatedAt`  | `DateTime`              | @updatedAt                                                                              |
+| `event`      | → `CalendarEvent`       | @relation(fields: [eventId], references: [id], onDelete: Cascade)                       |
+| `block`      | → `EventBlock?`         | @relation(fields: [blockId], references: [id], onDelete: SetNull)                       |
+| `author`     | → `User?`               | @relation("EventNoteAuthor", fields: [authorId], references: [id], onDelete: SetNull)   |
+| `editedBy`   | → `User?`               | @relation("EventNoteEditor", fields: [editedById], references: [id], onDelete: SetNull) |
+| `assignees`  | → `EventNoteAssignee[]` |                                                                                         |
+| `media`      | → `EventMedia[]`        |                                                                                         |
 
 - `@@index([eventId, createdAt])`
-- `@@index([assigneeUserId, doneAt])`
-- `@@index([characterId, doneAt])`
 
 ### `EventGuest`
 
