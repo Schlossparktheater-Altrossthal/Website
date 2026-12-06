@@ -1,7 +1,6 @@
 # WebKit-Überlaufmessung im Mitgliederbereich – Befunde
 
-Stand: 2026-09-29. Ergebnis des Diagnoselaufs aus Phase 1 von
-`docs/Plan/handy-responsiveness-plan.md`.
+Stand: 2026-09-29. Ergebnis des Diagnoselaufs aus Phase 1 des damaligen Handy-Plans (nach Umsetzung entfernt, Git-Historie).
 
 ## Anlass
 

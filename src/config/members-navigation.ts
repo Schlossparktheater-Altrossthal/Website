@@ -75,7 +75,7 @@ export interface MembersNavGroup {
 }
 
 /**
- * Seiten-Icons (docs/Plan/seiten-icons-plan.md): Jede Seite hat genau ein Symbol, und jede
+ * Seiten-Icons (docs/design-system.md, Abschnitt „Seiten-Icons“): Jede Seite hat genau ein Symbol, und jede
  * Route verwendet es überall gleich. Alle Symbole stammen aus `@/components/ui/action-icons`.
  */
 export const membersNavigation = [

@@ -276,7 +276,7 @@ Jede Seite des Mitgliederbereichs hat genau ein Symbol. Es steht in der Navigati
 `src/lib/members-navigation.ts` bezogen – Sidebar, mobiles Sheet, Seitensteuerung,
 Dashboard-Schnellzugriff und Benachrichtigungen zeigen dieselbe Seite dadurch immer gleich. Eigene
 SVG-Pfade für Navigations-Icons sind unzulässig (`AGENTS.md`, Abschnitt „Icons"); Hintergrund und
-Entscheidungen stehen in `docs/Plan/seiten-icons-plan.md`.
+Die Zuordnung ist in dieser Tabelle festgelegt.
 
 | Seite                       | Route                                                | Symbol              |
 | --------------------------- | ---------------------------------------------------- | ------------------- |

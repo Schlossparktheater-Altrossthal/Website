@@ -61,7 +61,7 @@ function GroupIcon({ group }: { group: InboxGroup }) {
       break;
     default:
       // Gewerk-Benachrichtigungen öffnen „Meine Teams“ und tragen deshalb dessen Symbol
-      // (docs/Plan/seiten-icons-plan.md); die übrigen Kategorien beschreiben das Ereignis selbst.
+      // (docs/design-system.md, Abschnitt „Seiten-Icons“); die übrigen Kategorien beschreiben das Ereignis selbst.
       icon = {
         proben: <DramaIcon />,
         termine: <CalendarIcon />,

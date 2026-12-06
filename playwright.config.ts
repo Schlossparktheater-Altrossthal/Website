@@ -61,7 +61,7 @@ export default defineConfig({
       use: {
         // WebKit ist die Engine von iOS. Der Chromium-Lauf hat den Überlauf auf dem Gerät des
         // Nutzers nicht gefunden, deshalb prüft dieses Projekt dieselben Regeln in Safari-Technik.
-        // 402 px ist die Breite eines iPhone 17 (docs/Plan/handy-responsiveness-plan.md).
+        // 402 px ist die Breite eines iPhone 17 (docs/Analysen/handy-ueberlauf-webkit-befunde.md).
         browserName: "webkit",
         viewport: { width: 402, height: 874 },
         deviceScaleFactor: 3,

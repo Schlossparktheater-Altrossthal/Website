@@ -211,7 +211,7 @@ doneAt?, authorId, createdAt }`.
   hinter der Lupe, Tipps hinter „i“. Vergangene Termine bekommen Anwesenheits-Symbole
   (✓ da, ◷ verspätet/früher weg, ✗ gefehlt) und ein Protokoll-Symbol erst mit Phase 3/4; keine
   Anwesenheitsquote.
-- **Phase 2 zuerst separat umgesetzt:** „Meine Termine“ wurde parallel nach `docs/Plan/meine-termine-plan.md`
+- **Phase 2 zuerst separat umgesetzt:** „Meine Termine“ wurde parallel nach `docs/seiten/meine-termine.md`
   neu gebaut (Tagesgruppen, nächster Termin, Kalenderansicht, Sperrlisten-Verknüpfung). Die
   Einträge verlinken jetzt auf die Terminseite. Offen: Absage allgemeiner Termine (Rückmeldung mit
   `invited=false`) auch auf der Terminseite anbieten.

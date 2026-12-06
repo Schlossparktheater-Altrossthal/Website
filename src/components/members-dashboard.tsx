@@ -92,7 +92,7 @@ interface MembersDashboardProps {
   tasksSlot?: ReactNode;
 }
 
-// Die Symbole kommen aus der Navigations-Registry (docs/Plan/seiten-icons-plan.md),
+// Die Symbole kommen aus der Navigations-Registry (docs/design-system.md, Abschnitt „Seiten-Icons“),
 // damit Schnellzugriff und Sidebar dieselbe Seite nie unterschiedlich zeigen.
 const QUICK_ACTION_LINKS = [
   {

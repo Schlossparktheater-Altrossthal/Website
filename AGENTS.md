@@ -182,8 +182,9 @@ Referenz: `docs/design-system.md` („Breakpoints & Responsive“), Status je Se
   Seiten (Route, Rechte, Komponenten) die Datei in `docs/seiten/`.
 - Texte und Kommentare mit generischem Maskulinum, keine Genderschreibweisen.
 - **Pläne** liegen ausschließlich in `docs/Plan/` (Ausnahme `docs/redesign-plan/`), entstehen
-  sofort als Datei, werden im selben Commit in `docs/Plan/README.md` eingetragen und nie gelöscht –
-  umgesetzte Pläne bekommen eine neue `Stand:`-Zeile und abgehakte Checkliste, kein `…-v2.md`.
+  sofort als Datei, werden im selben Commit in `docs/Plan/README.md` eingetragen. Teilstand: `Stand:`-Zeile
+  und Checkliste pflegen, kein `…-v2.md`. Fertig (inkl. Release) oder abgelöst: Plan löschen und aus dem
+  Index entfernen; Verweise auf die Fach-Doku umbiegen (Git-Historie ist das Archiv).
   Aufbau und Vorlage: `docs/Plan/README.md`. Phasenzahl nach Umfang; jede Phase einzeln
   committbar und auf Staging prüfbar.
 - Studien, Analysen und Prüfberichte nach `docs/Analysen/`. Verweise immer mit vollem Pfad.

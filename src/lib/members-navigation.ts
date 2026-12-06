@@ -175,7 +175,7 @@ export function findMembersNavigationItem(
 
 /**
  * Symbol der Seite zu einer Route – dieselbe Quelle wie die Navigation
- * (docs/Plan/seiten-icons-plan.md). Listen, die auf eine Seite verlinken, holen ihr Icon hier.
+ * (docs/design-system.md, Abschnitt „Seiten-Icons“). Listen, die auf eine Seite verlinken, holen ihr Icon hier.
  */
 export function membersNavIcon(href: string): MembersNavIcon {
   return findMembersNavigationItem(href)?.item.icon ?? defaultMembersNavIcon;

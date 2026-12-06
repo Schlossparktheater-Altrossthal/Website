@@ -12,7 +12,7 @@ import { authFile } from "./env";
 // Die Messung der Dokumentbreite allein reicht nicht: Chromium und WebKit weichen im Layout ab,
 // und ohne die schuldige Box ist ein Fehlschlag nicht zu bearbeiten. Deshalb sammelt der Test
 // zusätzlich alle Elemente, die über den Rand ragen, und legt sie in die Fehlermeldung
-// (docs/Plan/handy-responsiveness-plan.md, Phase 1).
+// (Befunde: docs/Analysen/handy-ueberlauf-webkit-befunde.md).
 //
 // Statische Routen des Mitgliederbereichs. Breite Tabellen, Kalender und Heatmaps dürfen
 // innerhalb ihrer Karte scrollen – solche Vorfahren werden unten nicht als Verursacher gemeldet.

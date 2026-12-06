@@ -123,7 +123,7 @@ DATABASE_URL=postgresql://…@localhost:15432/<db> pnpm demo:lager --remove     
 
 ## Demo-Daten: Termine für „Meine Termine"
 
-Für Phase 0 des Plans `docs/Plan/meine-termine-plan.md` gibt es einen wiederholbaren Satz Demo-Termine:
+Für die Ansicht „Meine Termine“ (`docs/seiten/meine-termine.md`) gibt es einen wiederholbaren Satz Demo-Termine:
 
 ```bash
 pnpm dev:termine           # anlegen bzw. zeitlich neu legen

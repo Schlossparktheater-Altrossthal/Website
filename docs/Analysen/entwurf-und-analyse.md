@@ -1009,40 +1009,40 @@ Rehearsal Lifecycle
 
 | Status          | Farbe                   | Swatch                        |
 | --------------- | ----------------------- | ----------------------------- |
-| draft           | slate-300/slate-400     | ![](swatches/slate-300.svg)   |
-| proposed        | sky-200/sky-400         | ![](swatches/sky-200.svg)     |
-| confirmed/final | emerald-200/emerald-500 | ![](swatches/emerald-200.svg) |
-| completed       | teal-200/teal-500       | ![](swatches/teal-200.svg)    |
-| cancelled       | rose-200/rose-500       | ![](swatches/rose-200.svg)    |
+| draft           | slate-300/slate-400     | –   |
+| proposed        | sky-200/sky-400         | –     |
+| confirmed/final | emerald-200/emerald-500 | – |
+| completed       | teal-200/teal-500       | –    |
+| cancelled       | rose-200/rose-500       | –    |
 
 Attendance
 
 | Status  | Farbe       | Swatch                        |
 | ------- | ----------- | ----------------------------- |
-| planned | zinc-200    | ![](swatches/zinc-200.svg)    |
-| yes     | emerald-500 | ![](swatches/emerald-500.svg) |
-| maybe   | amber-500   | ![](swatches/amber-500.svg)   |
-| no      | rose-500    | ![](swatches/rose-500.svg)    |
+| planned | zinc-200    | –    |
+| yes     | emerald-500 | – |
+| maybe   | amber-500   | –   |
+| no      | rose-500    | –    |
 
 Abteilungen
 
 | Bereich | Farbe       | Swatch                        |
 | ------- | ----------- | ----------------------------- |
-| costume | fuchsia-500 | ![](swatches/fuchsia-500.svg) |
-| prop    | amber-600   | ![](swatches/amber-600.svg)   |
-| tech    | cyan-600    | ![](swatches/cyan-600.svg)    |
-| light   | yellow-500  | ![](swatches/yellow-500.svg)  |
-| sound   | indigo-500  | ![](swatches/indigo-500.svg)  |
-| fx      | purple-600  | ![](swatches/purple-600.svg)  |
+| costume | fuchsia-500 | – |
+| prop    | amber-600   | –   |
+| tech    | cyan-600    | –    |
+| light   | yellow-500  | –  |
+| sound   | indigo-500  | –  |
+| fx      | purple-600  | –  |
 
 Exhaustion Heatmap (Beispiel‑Skala)
 
 |                |                                                         |
 | -------------- | ------------------------------------------------------- |
 | Einsätze Fr–So | Swatch                                                  |
-| 0–1            | ![](swatches/green-200.svg) ![](swatches/green-400.svg) |
-| 2              | ![](swatches/amber-300.svg) ![](swatches/amber-500.svg) |
-| ≥3             | ![](swatches/rose-400.svg) ![](swatches/rose-600.svg)   |
+| 0–1            | – – |
+| 2              | – – |
+| ≥3             | – –   |
 
 ### 10.3. Brandfarben & Theme
 

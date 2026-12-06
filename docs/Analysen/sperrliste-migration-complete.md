@@ -279,7 +279,6 @@ src/app/(members)/mitglieder/sperrliste/overview/
   └── SperrlistenV2.tsx
 
 docs/
-  ├── Plan/sperrliste-migration-plan.md (existierend, aktualisiert)
   └── Analysen/
       ├── sperrliste-accessibility.md (neu)
       └── sperrliste-migration-complete.md (neu)
