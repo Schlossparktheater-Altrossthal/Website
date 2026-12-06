@@ -48,7 +48,7 @@ Der öffentliche Auftritt läuft auf Drupal. Die frühere Steuerung öffentliche
 
 ## Besonderheiten / Altlasten
 
-- Das frühere Seiteninhalte-CMS (`/mitglieder/website/inhalte`, `PUBLIC.CONTENT.MANAGE`) wurde
+- Das frühere Seiteninhalte-CMS (`PUBLIC.CONTENT.MANAGE`) wurde
   entfernt, ebenso der öffentliche Next-Auftritt (`/old/**`), der Wartungsmodus und die
   Sichtbarkeit öffentlicher Seiten. `sitemap.ts` liefert bewusst eine leere Sitemap,
   `robots.ts` setzt `Disallow: /`.

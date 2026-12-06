@@ -74,7 +74,9 @@ Tage mit Termin/Probe, `off` = übrige Tage (in der Team-Ansicht standardmäßig
   (`id = "default"`) und werden über `src/lib/sperrliste-settings.ts` sowie
   `src/app/api/sperrliste/settings/route.ts` gelesen und gespeichert.
 - Termine der Organisation: Modell `CalendarEvent` (Titel, Art, Beginn, Ende, ganztägig, Ort,
-  Beschreibung, optional Produktion), API `src/app/api/calendar-events` (POST, PATCH, DELETE).
+  Beschreibung, optional Produktion); Schreibzugriffe laufen über Server Actions (z. B.
+  `src/app/(members)/mitglieder/terminplanung/actions/rehearsals.ts`). Der API-Ordner
+  `src/app/api/calendar/` enthält nur den Kalender-Feed (`feed/`).
   `src/lib/calendar/entries.ts` führt Termine und angesetzte Proben zusammen; das Dashboard zeigt
   sie unter „Nächste Termine“.
 - Kalender-Abo: Modell `CalendarFeed` (ein Link pro Person, Token, `includeBlockedDays`,

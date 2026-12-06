@@ -36,7 +36,7 @@ flowchart LR
 - **`Show`** ist die zentrale Klammer für alles, was eine Produktion betrifft.
 - **`ProductionMembership`** verbindet User und Show (n:m) und trägt Status sowie produktionsbezogene Rollen.
 - **`Department`** (Gewerk) ist produktionsunabhängig. Es hängt nur indirekt über `SceneBreakdownItem → Scene → Show` an einer Produktion.
-- Ohne Fremdschlüssel zu User oder Show: Singleton-Einstellungen (`*Settings` mit festen IDs wie `"default"` bzw. `"public"`), `InventoryItem`, `Ticket`, `Announcement`, `Sync*` und die `Analytics*`-Tabellen.
+- Ohne Fremdschlüssel zu User oder Show: Singleton-Einstellungen (`*Settings` mit festen IDs wie `"default"` bzw. `"public"`), `InventoryProduct`, `InventoryAsset`, `Ticket`, `Announcement`, `Sync*` und die `Analytics*`-Tabellen.
 
 ## ER-Diagramme
 
@@ -224,7 +224,6 @@ erDiagram
     User |o--o{ Issue : "erstellt / geändert"
     Issue ||--o{ IssueComment : ""
     User ||--o{ IssueComment : ""
-    User |o--o{ Task : "Legacy-Aufgaben"
     WebsiteTheme |o--o{ WebsiteSettings : ""
     User |o--o{ ServerSettings : "Elterneinwilligung hochgeladen"
     Ticket ||--o{ TicketScanEvent : ""
@@ -253,8 +252,8 @@ Mögliche Werte von `Role`: `member`, `cast`, `tech`, `board`, `finance`, `owner
 - **Onboarding gibt es doppelt:** `MemberOnboardingProfile` gibt es genau einmal pro User (`userId` unique), der Bezug zur Show ist optional. Das ist der ältere, globale Weg. `ProductionOnboarding` ist eindeutig pro (User, Show) und damit der produktionsbezogene Weg.
 - **Einladungen:** Ein `MemberInvite` ist immer an eine Show gebunden und kann persönlich (`personalFor`) oder offen sein. Jede Einlösung erzeugt eine `MemberInviteRedemption`, die mit maximal einem Onboarding-Datensatz verknüpft ist.
 - **Verfügbarkeit:** `Availability` ist Legacy (Zeitfenster mit Status). Neu sind `AvailabilityDay` (Einträge pro Tag) und `AvailabilityTemplate` (wiederkehrend). `BlockedDay` ist die Sperrliste.
-- **Termine:** Proben sind `CalendarEvent` mit `kind = REHEARSAL` (seit 2026-09-26, vorher eigene Tabelle `Rehearsal`). `EventParticipant` vereint Einladung (`invited`) und Zu-/Absage (`response`); bei Terminen für ganze Gruppen (Gewerk, Produktion) gibt es Zeilen nur für Rückmeldungen. Plan: `docs/seiten/proben.md`.
-- **Aufgaben:** `Task` sind globale Legacy-Aufgaben. `DepartmentTask` sind Aufgaben eines Gewerks mit mehreren Zuständigen.
+- **Termine:** Proben sind `CalendarEvent` mit `kind = REHEARSAL` (seit 2026-09-26; die frühere Tabelle `Rehearsal` ist entfernt). `EventParticipant` vereint Einladung (`invited`) und Zu-/Absage (`response`); bei Terminen für ganze Gruppen (Gewerk, Produktion) gibt es Zeilen nur für Rückmeldungen. Plan: `docs/seiten/proben.md`.
+- **Aufgaben:** Das frühere Modell `Task` (globale Legacy-Aufgaben) ist entfernt. Aufgaben eines Gewerks sind `DepartmentTask` mit mehreren Zuständigen.
 - **Show-Bezug:** Nur optional bei `CalendarEvent` und `MemberOnboardingProfile`. Pflicht bei Character, Scene, Finance*, PhotoConsent, ProductionMembership, ProductionOnboarding, MemberInvite und FinalRehearsalDuty.
 - **Mehrfachrelationen zu User** werden über benannte `@relation` unterschieden:
   - FinanceEntry: createdBy, approvedBy, memberPaidBy
@@ -324,7 +323,7 @@ python3 scripts/gen-datamodel-doc.py > /tmp/ref.md
 | `sessions`                        | → `Session[]`                  |                                                                                          |
 | `eventParticipations`             | → `EventParticipant[]`         |                                                                                          |
 | `availability`                    | → `Availability[]`             |                                                                                          |
-| `tasks`                           | → `Task[]`                     | @relation("TaskAssignee")                                                                |
+| `tasks`                           | → `Task[]` (Modell entfernt)   | @relation("TaskAssignee")                                                                |
 | `eventNotesWritten`               | → `EventNote[]`                | @relation("EventNoteAuthor")                                                             |
 | `eventTasksAssigned`              | → `EventNote[]`                | @relation("EventNoteAssignee")                                                           |
 | `availabilityDays`                | → `AvailabilityDay[]`          | New availability relations                                                               |
@@ -1810,7 +1809,9 @@ python3 scripts/gen-datamodel-doc.py > /tmp/ref.md
 
 - `@@index([issueId])`
 
-### `Task`
+### `Task` (entfernt)
+
+Das Modell ist nicht mehr im Schema. Aufgaben eines Gewerks: `DepartmentTask`.
 
 | Feld          | Typ                 | Attribute / Beschreibung                                          |
 | ------------- | ------------------- | ----------------------------------------------------------------- |

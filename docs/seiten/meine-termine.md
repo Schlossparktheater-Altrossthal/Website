@@ -5,7 +5,7 @@
 Persönliche Übersicht über alles, was für die Person angesetzt ist: eigene Proben, Termine der
 eigenen Gewerke und „Für alle"-Termine. Kompakt: eine Zeile pro Termin (Zeit, Farbpunkt je Art,
 Titel, eine Zusatzzeile, Status rechts), nach Tagen gruppiert. Absage und Details stehen auf der
-Terminseite `/mitglieder/termine/[id]`; Absagen sind mit der Sperrliste verzahnt (siehe unten).
+Terminseite `/mitglieder/termine/[eventId]`; Absagen sind mit der Sperrliste verzahnt (siehe unten).
 Ab `xl` (1280 px) zeigt die Seite rechts neben der Liste die Terminseite als Vorschau
 (`?termin=<id>`, sonst der nächste Termin); ↑/↓ blättert. Darunter steht mobil oben die Karte
 „Nächster Termin“.

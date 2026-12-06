@@ -6,7 +6,7 @@ Dieser Sprint erweitert die in Sprint 1 angelegte Layoutbasis um konsistente Far
 
 - `src/design-system/tokens.json` ergänzt um `success`, `warning`, `info` sowie `*-foreground`-Werte für konsistente Kontraste.
 - Dunkle & helle Modi mit abgestimmter Primärpalette (Violett), Sekundärton (Bernstein) und Akzent (Türkis).
-- `pnpm design-system:tokens` regeneriert `src/app/design-tokens.css`; Tailwind erhält neue Paletten (`success`, `warning`, `info`).
+- Tailwind erhält neue Paletten (`success`, `warning`, `info`).
 - `docs/swatches/palette.sample.json` + `pnpm swatches:gen` erzeugen aktualisierte Swatches (`primary-500`, `accent-200`, ...).
 
 ## 2. Typografie & Spacing

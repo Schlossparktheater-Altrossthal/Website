@@ -59,7 +59,7 @@ Im Bestand filtert `m.<schlüssel>` je Merkmal (Zahl/Messwert/Bewertung von–bi
 Zeiträume sind nicht filterbar. In der Sammelerfassung stehen die Merkmale als Textspalten,
 Bereich/Zeitraum als `von~bis`. Datei-Merkmale werden am angelegten Typ hochgeladen
 (`/api/lager/products/[publicId]/spec-files/[schlüssel]`, Download/Entfernen über
-`/api/lager/spec-files/[id]`).
+`/api/lager/spec-files/[fileId]`).
 
 ## Komponenten
 
