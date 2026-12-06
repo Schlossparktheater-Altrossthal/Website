@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { authFile } from "./env";
 import { clickUntil } from "./helpers";
 
-// Lager (docs/Plan/inventar-plan.md, lager-typen-projekte-plan.md): Lagerort, Artikeltyp mit
+// Lager (docs/seiten/lager.md): Lagerort, Artikeltyp mit
 // mehreren Exemplaren und Kiste anlegen, scannen, Mangel und Prüfung,
 // Etiketten-PDF, öffentliche Scan-Seite – und am Ende alles ausmustern bzw. löschen.
 // Alle Daten tragen das Präfix „E2E“.

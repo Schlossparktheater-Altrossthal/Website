@@ -1,7 +1,7 @@
 import { DEFAULT_TIME_ZONE } from "@/lib/format/date";
 
 /**
- * Rechenkern der Produktionsplanung (docs/Plan/projektplanung-plan.md).
+ * Rechenkern der Produktionsplanung (docs/seiten/produktionen.md).
  *
  * Alle Daten sind Kalendertage, gespeichert als UTC-Mitternacht. Gerechnet wird in ganzen
  * Tagen; „heute“ ist der Kalendertag in `Europe/Berlin`. Bewusst keine volle CPM-Rechnung:

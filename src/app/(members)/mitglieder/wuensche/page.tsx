@@ -6,7 +6,7 @@ import { listRecipientWishes } from "@/lib/regie/wishes";
 
 export const metadata = { title: "Wünsche der Regie" };
 
-/** Wünsche der Regie an mich, meine Rollen und meine Gewerke (docs/Plan/wuensche-plan.md). */
+/** Wünsche der Regie an mich, meine Rollen und meine Gewerke (docs/seiten/dashboard.md). */
 export default async function RecipientWishesPage() {
   const session = await requireAuth();
   const userId = session.user?.id;

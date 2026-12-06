@@ -29,7 +29,7 @@ import type { Unit } from "./model";
 
 const WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 
-/** Statistik des Lernmodus (docs/Plan/lernmodus-plan.md, Runde 2): privat, nur für sich. */
+/** Statistik des Lernmodus (docs/seiten/produktionen.md): privat, nur für sich. */
 export function LearnStats({
   reader,
   tokenized,

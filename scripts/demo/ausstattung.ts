@@ -339,7 +339,7 @@ export async function seedDemoAusstattung(
   }
 }
 
-/** Übergabe-Beispiel (docs/Plan/uebergabe-plan.md): Ole hat gestern an der Laube gearbeitet. */
+/** Übergabe-Beispiel (docs/seiten/gewerke.md): Ole hat gestern an der Laube gearbeitet. */
 export async function seedDemoUebergabe(showId: string, uid: (key: string) => string) {
   const department = await prisma.department.findFirst({
     where: { showId, slug: "buehnenbau" },

@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { authFile } from "./env";
 import { clickUntil } from "./helpers";
 
-// Produktionsplan (docs/Plan/projektplanung-plan.md, docs/seiten/produktionen.md):
+// Produktionsplan (docs/seiten/produktionen.md):
 // Meilenstein anlegen, Karte im Gewerk-Board daran hängen, abhaken und wieder aufräumen.
 // Alle Daten tragen das Präfix „E2E“ und werden am Ende gelöscht.
 

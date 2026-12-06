@@ -16,7 +16,7 @@ import { PlanView } from "./_plan/plan-view";
 import type { PlanTemplateSummary } from "./_plan/templates-panel";
 import { SUGGESTED_TEMPLATE } from "@/lib/planning/templates";
 
-/** Produktionsseite, Tab „Plan“ (docs/Plan/projektplanung-plan.md). */
+/** Produktionsseite, Tab „Plan“ (docs/seiten/produktionen.md). */
 export default async function ProduktionenPage({
   searchParams,
 }: {

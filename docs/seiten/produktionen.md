@@ -15,7 +15,7 @@ Auswertung der Rückmeldungen.
 - `/mitglieder/skript/[fassung]` – Skript-Leser als Vollbild (`src/app/(reader)/`, ohne Webseiten-Kopf; `reader.tsx`): Szenen, Suche, Rollen hervorheben mit Vorschau „Nächste Passage“ und Stichwort, Regie/Hinweise je Gewerk filtern, „Verfolgen“ = nächster Hinweis; Einstellungen und Leseposition im Browser; Entwürfe nur für Verwalter
 - Leser: Text markieren oder Absatz antippen → Leiste unten (Marker 4 Farben, Notiz); Notizen am Rand (ab xl) bzw. unter dem Absatz; Server Actions `src/app/(reader)/mitglieder/skript/actions.ts`, nur eigene Notizen (privat)
 - Leser, Notizzettel (✎): im Notizmodus „Zettel“ – feste Zeichenfläche 4:3 an einer Textstelle (Stift mit Druck/Neigung, Farben, Stärken, Radierer, Rückgängig, Titel), Vorschau unter dem Absatz bzw. im Rand (`ScriptAnnotation` kind `ink`, `{ canvas: true }`; alte Freihand-Zeichnungen werden beim Lesen auf einen Zettel umgerechnet)
-- `/mitglieder/lernen/[showId]` – Lernmodus als Vollbild (`src/app/(reader)/mitglieder/lernen/`, `docs/Plan/lernmodus-plan.md`): neueste freigegebene Fassung, Dashboard (heute fällig, Mehr lernen, Wochenziel, nächste Proben, Szenenfortschritt), Szenenfluss und Abfrage mit FSRS, Statistik „Dein Lernstand“ (Prognose, Verlauf, Meilensteine, schwierige Stellen), Endspurt vor der Premiere, offline nutzbar (Service-Worker-Cache `lernen-pages`); Einstieg aus Reiter Skript und Leser-Kopfzeile; Recht `SCRIPT.READ`, Lernstand privat je Person
+- `/mitglieder/lernen/[showId]` – Lernmodus als Vollbild (`src/app/(reader)/mitglieder/lernen/`, `docs/seiten/produktionen.md`): neueste freigegebene Fassung, Dashboard (heute fällig, Mehr lernen, Wochenziel, nächste Proben, Szenenfortschritt), Szenenfluss und Abfrage mit FSRS, Statistik „Dein Lernstand“ (Prognose, Verlauf, Meilensteine, schwierige Stellen), Endspurt vor der Premiere, offline nutzbar (Service-Worker-Cache `lernen-pages`); Einstieg aus Reiter Skript und Leser-Kopfzeile; Recht `SCRIPT.READ`, Lernstand privat je Person
 - `/mitglieder/skript/[fassung]/vergleich` – Fassungsvergleich (`?mit=<id>` ältere Fassung, Standard Vorfassung; `?nur=meine|hinweise`): geändert/neu/gestrichen mit Wort-Diff, Unverändertes zusammengeklappt
 - `/api/skript/[showId]/pdf?fassung=…` – Fassung als PDF mit den Leser-Einstellungen (`rollen`, `regie`, `ohne`, `abblenden`, `groesse`, `download=1`); Rechte wie der Leser
 - `/api/skript/[showId]` – Skript-Fassungen: `GET` Liste (Entwürfe nur mit Verwaltungsrecht), `POST` PDF hochladen → Entwurf (`docs/Plan/skript-plan.md`)
@@ -37,7 +37,7 @@ Auswertung der Rückmeldungen.
 - `src/app/(members)/mitglieder/produktionen/production-forms-client.tsx` – Formulare
 - `src/components/production/production-header.tsx` – gemeinsamer Kopf mit Tabs
 - `src/app/(members)/mitglieder/produktionen/_plan/` – Plan (Gantt `gantt.tsx` mit Berechnungen in `src/lib/planning/gantt.ts`, Agenda, Kalender, Formular); Actions in `actions/plan.ts`, `actions/plan-templates.ts`
-- `src/lib/planning/` – Rechenkern (`schedule.ts`), Laden/Rechte (`plan-service.ts`), Vorlagen (`templates.ts`); Konzept in `docs/Plan/projektplanung-plan.md`
+- `src/lib/planning/` – Rechenkern (`schedule.ts`), Laden/Rechte (`plan-service.ts`), Vorlagen (`templates.ts`); Konzept in `docs/seiten/produktionen.md`
 - `src/app/(members)/mitglieder/produktionen/stueck/` – Stück (Ablauf, Rollen, Auftrittsplan, Panels)
 
 ## Datenfluss

@@ -8,7 +8,7 @@ import {
   type Grade,
 } from "ts-fsrs";
 
-/** Planung mit FSRS (docs/Plan/lernmodus-plan.md); läuft gleich auf Client und Server. */
+/** Planung mit FSRS (docs/seiten/produktionen.md); läuft gleich auf Client und Server. */
 
 export type LearnRating = 1 | 2 | 3 | 4;
 

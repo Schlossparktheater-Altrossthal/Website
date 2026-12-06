@@ -1,7 +1,7 @@
 import type { ScriptStats } from "./stats";
 
 /**
- * Szenenspiegel und Doppelbesetzung (docs/Plan/szenenspiegel-plan.md): Rollen nach Gewicht
+ * Szenenspiegel und Doppelbesetzung (docs/seiten/produktionen.md): Rollen nach Gewicht
  * gruppieren, Anwesenheit je Szene, verträgliche Rollen und ein Bündelvorschlag.
  *
  * Entscheidungen: „nur in Regieanweisungen genannt“ zählt als anwesend; zwischen zwei
@@ -26,7 +26,7 @@ export function isEnsembleRole(name: string) {
   return ENSEMBLE.test(name.trim());
 }
 
-/** Gruppe oder ignoriert: gepflegte Art vor Namensregel (docs/Plan/skript-uebernahme-plan.md). */
+/** Gruppe oder ignoriert: gepflegte Art vor Namensregel (docs/seiten/produktionen.md). */
 export function isEnsembleStat(role: { name: string; kind?: "person" | "group" | "ignore" }) {
   return role.kind ? role.kind !== "person" : isEnsembleRole(role.name);
 }

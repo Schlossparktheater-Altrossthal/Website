@@ -8,7 +8,7 @@ import { Switch } from "@/components/ui/switch";
 
 import { setDirectionViewAction } from "@/app/(members)/mitglieder/mitgliederverwaltung/[userId]/actions";
 
-/** Schalter „Nur Regie-Ansicht“ (docs/Plan/regie-plan.md). */
+/** Schalter „Nur Regie-Ansicht“ (docs/regie-zugang.md). */
 export function DirectionViewSwitch({
   userId,
   enabled,

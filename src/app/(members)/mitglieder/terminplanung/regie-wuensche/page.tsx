@@ -8,7 +8,7 @@ import { canPlanForShow, listPlannerWishes } from "@/lib/regie/wishes";
 
 export const metadata = { title: "Regie-Wünsche" };
 
-/** Sicht der Planung auf die Wünsche des Regieteams (docs/Plan/regie-plan.md, Phase 5). */
+/** Sicht der Planung auf die Wünsche des Regieteams (docs/regie-zugang.md). */
 export default async function PlannerDirectionWishesPage() {
   const session = await requireAuth();
   const userId = session.user?.id;

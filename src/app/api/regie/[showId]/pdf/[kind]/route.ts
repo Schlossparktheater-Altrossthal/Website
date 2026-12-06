@@ -14,7 +14,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * PDFs des Regie-Dashboards (docs/Plan/regie-plan.md). Die Daten lädt der Server selbst –
+ * PDFs des Regie-Dashboards (docs/regie-zugang.md). Die Daten lädt der Server selbst –
  * ohne Maße und Kontakte. Verfügbarkeit: `?ansicht=kerntage|wochen|termine&wochen=2`. Öffnet inline (Handy), `?download=1` speichert.
  * `mappe?teile=termine,szenen` erzeugt die Probenmappe aus den gewählten Teilen.
  */

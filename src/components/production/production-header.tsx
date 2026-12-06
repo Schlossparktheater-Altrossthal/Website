@@ -53,7 +53,7 @@ type ProductionHeaderProps = {
 };
 
 /**
- * Kopf aller Produktionsseiten (docs/Plan/projektplanung-plan.md, „Neue Produktionsseite“):
+ * Kopf aller Produktionsseiten (docs/seiten/produktionen.md):
  * Titel, Status, Premiere mit Countdown und die Tabs. Die Produktionsauswahl bleibt im
  * Wechsler der Seitenleiste.
  */

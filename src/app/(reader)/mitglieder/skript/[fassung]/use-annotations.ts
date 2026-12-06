@@ -19,7 +19,7 @@ import {
 import { applyOutbox, isOffline, readOutbox, writeOutbox, type OutboxOp } from "./outbox";
 
 /**
- * Eigene Markierungen und Notizen im Leser (docs/Plan/skript-notizen-plan.md, Schritt 1):
+ * Eigene Markierungen und Notizen im Leser (docs/seiten/produktionen.md):
  * Änderungen erscheinen sofort und werden im Hintergrund gespeichert – ohne die ganze Seite
  * neu zu laden. Jede Änderung lässt sich rückgängig machen.
  */

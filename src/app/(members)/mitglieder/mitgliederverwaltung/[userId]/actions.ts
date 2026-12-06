@@ -57,7 +57,7 @@ export async function startImpersonationAction(input: {
 
 export type DirectionViewResult = { ok: true } | { ok: false; error: string };
 
-/** Regie-Ansicht ein-/ausschalten (docs/Plan/regie-plan.md). */
+/** Regie-Ansicht ein-/ausschalten (docs/regie-zugang.md). */
 export async function setDirectionViewAction(input: {
   userId: string;
   enabled: boolean;

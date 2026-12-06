@@ -115,7 +115,7 @@ export default async function GewerkPortalPage({ params, searchParams }: PagePro
   const canManage = isManager || portal.viewerRole === "lead";
   const boardEdit = isManager || (portal.viewerRole !== null && portal.viewerRole !== "guest");
   const boardManage = isManager || portal.viewerRole === "lead" || portal.viewerRole === "deputy";
-  // Übergabe (docs/Plan/uebergabe-plan.md): Besuch merken, Bezugspunkt für „neu“.
+  // Übergabe (docs/seiten/gewerke.md): Besuch merken, Bezugspunkt für „neu“.
   const [since, handoverSettings] = await Promise.all([
     portal.viewerRole ? touchDepartmentVisit(portal.id, userId) : Promise.resolve(null),
     loadHandoverSettings(portal.id),

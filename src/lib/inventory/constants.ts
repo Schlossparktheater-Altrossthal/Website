@@ -1,6 +1,6 @@
 /**
  * Lager & Inventar – Bezeichnungen und Code-Helfer ohne Server-Abhängigkeiten
- * (docs/Plan/inventar-plan.md). Werte spiegeln die Prisma-Enums.
+ * (docs/seiten/lager.md). Werte spiegeln die Prisma-Enums.
  */
 
 import { isPublicId } from "@/lib/inventory/public-id";

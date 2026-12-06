@@ -3,8 +3,7 @@
 ## Zweck
 
 Glocke im Kopf und eigene Seite für alles, was Mitglieder und Planung erfahren müssen. Oben
-steht, was zu tun ist, darunter Neues, dann Früheres. Plan und Hintergründe:
-`docs/Plan/benachrichtigungen-plan.md`.
+steht, was zu tun ist, darunter Neues, dann Früheres. Hintergründe stehen in der Git-Historie des Plans.
 
 ## Routen
 
@@ -34,7 +33,7 @@ steht, was zu tun ist, darunter Neues, dann Früheres. Plan und Hintergründe:
 ## Erinnerungen an Termine
 
 - Vorlaufzeit je Nutzer im Profil (`NotificationSettings.reminderLead`): nie, 1 h, 2 h, 12 h,
-  1 Tag (Standard), 2, 3 oder 7 Tage. Plan: `docs/Plan/termin-erinnerungen-plan.md`.
+  1 Tag (Standard), 2, 3 oder 7 Tage.
 - Erinnert wird, wer beteiligt ist (nicht abgesagt, kein Notfall) und am Termintag nicht gesperrt
   ist – auch wer noch nicht geantwortet hat. „Eingeschränkt“ schließt nicht aus.
 - Bezugszeit ist die persönliche Zeit einer gestaffelten Probe, sonst der Terminbeginn; ganztägige

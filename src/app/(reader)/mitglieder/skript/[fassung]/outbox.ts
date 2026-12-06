@@ -4,7 +4,7 @@ import type { ReaderAnnotation } from "@/lib/skript/annotation-types";
 import type { AnnotationInput, SketchInput } from "@/lib/skript/annotations";
 
 /**
- * Warteschlange für Notizen ohne Netz (docs/Plan/skript-notizen-plan.md, Schritt 7): Änderungen
+ * Warteschlange für Notizen ohne Netz (docs/seiten/produktionen.md): Änderungen
  * landen im localStorage und werden in derselben Reihenfolge nachgesendet, sobald wieder Netz da
  * ist. Anlegen und Löschen sind auf dem Server wiederholbar (gleiche Kennung).
  */

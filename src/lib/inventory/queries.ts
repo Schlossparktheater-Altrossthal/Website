@@ -819,7 +819,7 @@ export async function getLocationDetail(code: string) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Artikeltypen (docs/Plan/lager-typen-projekte-plan.md, Phase 3)
+// Artikeltypen (docs/seiten/lager.md)
 
 export type ProductStatusCounts = Record<AssetStatus, number>;
 

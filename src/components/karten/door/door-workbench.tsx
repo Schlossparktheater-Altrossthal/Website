@@ -73,7 +73,7 @@ function writeStorage(key: string, value: unknown) {
 /**
  * Einlass am Vorstellungsabend: QR-Scan oder Namenssuche, teilweises Einlassen, Abendkasse.
  * Die Gästeliste und noch nicht gesendete Aktionen liegen im Gerät, damit ein Funkloch an der
- * Bühne den Einlass nicht aufhält (docs/Plan/kartenbuchung-plan.md, K12).
+ * Bühne den Einlass nicht aufhält.
  */
 export function DoorWorkbench({
   initialSnapshot,

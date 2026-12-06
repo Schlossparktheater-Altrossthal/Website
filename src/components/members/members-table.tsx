@@ -74,7 +74,7 @@ export type MembersTableUser = {
   deactivatedAt?: string | null;
   /** Konto ist mit Authentik verknüpft (Login bzw. Passwort-Übernahme hat geklappt). */
   hasAuthentikAccount: boolean;
-  /** Schalter „Nur Regie-Ansicht“ (docs/Plan/regie-plan.md). */
+  /** Schalter „Nur Regie-Ansicht“ (docs/regie-zugang.md). */
   directionView?: boolean;
   /** Mitgliedschaft in der gerade gewählten Produktion (null = nicht dabei). */
   production?: { roles: Role[]; function: string | null; pending: boolean } | null;

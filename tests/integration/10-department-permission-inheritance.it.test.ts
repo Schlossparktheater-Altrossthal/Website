@@ -15,7 +15,7 @@ import { createTestShow, createTestUser, resetItState } from "./harness";
 
 const KEY = "PRIVATE.ADMIN.MEMBERS.MANAGE";
 
-// gewerke-plan.md Phase 8: Gewerke erben Rechte der Blaupause je Rolle, speichern nur Abweichungen.
+// docs/seiten/gewerke.md Phase 8: Gewerke erben Rechte der Blaupause je Rolle, speichern nur Abweichungen.
 describe("Gewerk-Rechte aus der Blaupause", () => {
   beforeEach(resetItState);
 
@@ -76,7 +76,7 @@ describe("Gewerk-Rechte aus der Blaupause", () => {
   });
 });
 
-// gewerke-plan.md Phase 9: Gewerke entstehen nur aus Blaupausen.
+// docs/seiten/gewerke.md Phase 9: Gewerke entstehen nur aus Blaupausen.
 describe("Gewerk aus Blaupause anlegen", () => {
   async function template(slug = `it-${randomUUID().slice(0, 8)}`) {
     return prisma.departmentTemplate.create({ data: { slug, name: "IT-Blaupause" } });

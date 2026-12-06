@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { authFile } from "./env";
 import { clickUntil } from "./helpers";
 
-// Lager 3 (docs/Plan/lager-kategorien-plan.md): geerbtes Merkmal abwählen, Kategorie-Auswahl mit
+// Lager 3 (docs/seiten/lager.md): geerbtes Merkmal abwählen, Kategorie-Auswahl mit
 // Suche, Maße in einem Feld, Tags, Filter „passt in“ und Codes mit Unternummer (B-12-1).
 // Setzt die Vorlagen der Migration voraus (Merkmale „Gewicht“/„Leistung“ in Technik, „Maße“ in
 // Bühnenbau). Alle Daten tragen das Präfix „E2E“; die Testkategorie wird wieder gelöscht.

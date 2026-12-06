@@ -28,7 +28,7 @@ import {
 } from "./masked";
 import { unitCard, type LearnSettings, type ReviewMeta, type Unit } from "./model";
 
-/** Gemeinsame Abfrage-Logik von Szenenfluss und Abfrage (docs/Plan/lernmodus-plan.md). */
+/** Gemeinsame Abfrage-Logik von Szenenfluss und Abfrage (docs/seiten/produktionen.md). */
 
 export function unitStage(
   unit: Unit,

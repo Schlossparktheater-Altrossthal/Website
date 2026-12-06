@@ -13,7 +13,7 @@ import {
   type ScheduleMilestone,
 } from "@/lib/planning/schedule";
 
-/** Produktionsplan: Laden, Neuberechnen und Rechte (docs/Plan/projektplanung-plan.md). */
+/** Produktionsplan: Laden, Neuberechnen und Rechte (docs/seiten/produktionen.md). */
 
 export const PLAN_MANAGE_PERMISSION = "PRIVATE.PRODUCTION.PLAN.MANAGE";
 

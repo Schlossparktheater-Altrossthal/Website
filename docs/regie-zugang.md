@@ -1,6 +1,6 @@
 # Regie-Zugang einrichten (Anleitung für Admins)
 
-Stand 2026-10-17 · Plan: `docs/Plan/regie-plan.md` (Phase 2)
+Stand 2026-10-17 · Plan: `docs/regie-zugang.md` (Phase 2)
 
 Die Regie bekommt ein eigenes Theater-Konto ohne Passwort. Sie meldet sich mit einem
 **Passkey** an (Fingerabdruck/Gesicht); mehrere Passkeys (Handy + Laptop) sind möglich.

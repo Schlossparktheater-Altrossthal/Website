@@ -352,7 +352,7 @@ model User {
   createdAt                DateTime                 @default(now())
   dateOfBirth              DateTime?
   deactivatedAt            DateTime?
-  /// Nur Regie-Ansicht (docs/Plan/regie-plan.md): ohne Menü, alles läuft über /mitglieder/regie.
+  /// Nur Regie-Ansicht (docs/regie-zugang.md): ohne Menü, alles läuft über /mitglieder/regie.
   directionView            Boolean                  @default(false)
   directionWishes          DirectionWish[]          @relation("DirectionWishAuthor")
   directionWishMessages    DirectionWishMessage[]
@@ -533,7 +533,7 @@ model Show {
   revealedAt              DateTime?
   finalRehearsalWeekStart DateTime?
   finalRehearsalWeekEnd   DateTime?
-  /// T−0-Anker der Produktionsplanung (docs/Plan/projektplanung-plan.md).
+  /// T−0-Anker der Produktionsplanung (docs/seiten/produktionen.md).
   premiereAt              DateTime?
   meta                    Json?
   /// Mitwirkende fürs Skript-Deckblatt (Autor, Fassung, Regie …), src/lib/skript/credits.ts.
@@ -736,7 +736,7 @@ model Department {
   isCore               Boolean                 @default(true)
   requiresJoinApproval Boolean                 @default(false)
   sortOrder            Int                     @default(0)
-  /// Übergabe (docs/Plan/uebergabe-plan.md): wer bei „Feierabend“ eine Push-Nachricht bekommt.
+  /// Übergabe (docs/seiten/gewerke.md): wer bei „Feierabend“ eine Push-Nachricht bekommt.
   handoverPush         HandoverPushScope       @default(leads)
   /// Wer Hinweise und „Achtung“ setzen/erledigen darf.
   noteEditors          DepartmentEditorScope   @default(all)
@@ -999,7 +999,7 @@ model SceneCharacter {
   sceneId     String
   characterId String
   isFeatured  Boolean              @default(false)
-  /// Von Hand oder vom Übernahme-Assistenten (docs/Plan/skript-uebernahme-plan.md). Nur `script`
+  /// Von Hand oder vom Übernahme-Assistenten (docs/seiten/produktionen.md). Nur `script`
   /// darf eine neue Fassung zum Entfernen vorschlagen.
   source      SceneCharacterSource @default(manual)
   note        String?
@@ -1889,7 +1889,7 @@ model BlockedDay {
 }
 
 // ---------------------------------------------------------------------------
-// Lager & Inventar (docs/Plan/inventar-plan.md)
+// Lager & Inventar (docs/seiten/lager.md)
 // ---------------------------------------------------------------------------
 
 enum InventoryAssetKind {
@@ -2792,7 +2792,7 @@ model NotificationPreference {
   push        Boolean
   email       Boolean  @default(false)
   /// E-Mail für normale Hinweise: `instant` | `digest` | `off`; null = `digest`.
-  /// Dringendes und Aufgaben kommen unabhängig davon sofort (docs/Plan/email-plan.md).
+  /// Dringendes und Aufgaben kommen unabhängig davon sofort.
   emailMode   String?
   /// Aufgaben (z. B. Fotoerlaubnis prüfen) auch per Mail; null = ja. Dringendes kommt immer.
   actionEmail Boolean?
@@ -2816,7 +2816,7 @@ model NotificationSettings {
   user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-/// Warteschlange und Protokoll aller ausgehenden Mails (docs/Plan/email-plan.md). Inhalte werden
+/// Warteschlange und Protokoll aller ausgehenden Mails. Inhalte werden
 /// nach 30 Tagen geleert, die Zeile bleibt für Status und Statistik.
 model MailOutbox {
   id            String    @id @default(cuid())
@@ -3890,7 +3890,7 @@ model TaskChecklistItem {
   @@index([taskId, position])
 }
 
-/// Verlauf einer Karte bzw. eines Ausstattungsstücks (docs/Plan/uebergabe-plan.md).
+/// Verlauf einer Karte bzw. eines Ausstattungsstücks (docs/seiten/gewerke.md).
 model TaskActivity {
   id           String            @id @default(cuid())
   departmentId String
@@ -3958,7 +3958,7 @@ model DepartmentVisit {
 }
 
 // ---------------------------------------------------------------------------
-// Kartenbuchung (docs/Plan/kartenbuchung-plan.md)
+// Kartenbuchung
 // ---------------------------------------------------------------------------
 
 enum ReservationSource {
@@ -4271,7 +4271,7 @@ model ScriptRole {
   showId         String
   name           String
   aliases        String[]              @default([])
-  /// Person, Gruppe („Alle“, „Chor“) oder ignorieren (docs/Plan/skript-uebernahme-plan.md).
+  /// Person, Gruppe („Alle“, „Chor“) oder ignorieren (docs/seiten/produktionen.md).
   kind           ScriptRoleKind        @default(person)
   /// Nur bei Gruppen: wer standardmäßig dazugehört.
   groupMode      ScriptGroupMode?
@@ -4518,7 +4518,7 @@ model ScriptAnnotation {
   @@index([lineageId])
 }
 
-/// Lernstand eines Abschnitts (docs/Plan/lernmodus-plan.md): Person × Rolle × Absatz-Linie ×
+/// Lernstand eines Abschnitts (docs/seiten/produktionen.md): Person × Rolle × Absatz-Linie ×
 /// Abschnittsnummer. Felder `stability` … `lastReview` = FSRS-Zustand (ts-fsrs).
 model ScriptLearnCard {
   id            String              @id @default(cuid())
@@ -4577,7 +4577,7 @@ model ScriptLearnProfile {
 }
 
 // ---------------------------------------------------------------------------
-// Regie-Dashboard (docs/Plan/regie-plan.md)
+// Regie-Dashboard (docs/regie-zugang.md)
 
 enum DirectionWishStatus {
   open
@@ -4628,7 +4628,7 @@ enum DirectionWishTargetStatus {
   declined
 }
 
-/// Empfänger eines Wunsches (docs/Plan/wuensche-plan.md): Planung, Gewerk, Figur oder Person,
+/// Empfänger eines Wunsches (docs/seiten/dashboard.md): Planung, Gewerk, Figur oder Person,
 /// jeweils mit eigenem Status. `DirectionWish.status` fasst die Empfänger zusammen.
 model DirectionWishTarget {
   id               String                    @id @default(cuid())

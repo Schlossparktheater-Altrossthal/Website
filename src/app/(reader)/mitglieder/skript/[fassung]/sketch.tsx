@@ -23,7 +23,7 @@ import {
 import { cn } from "@/lib/utils";
 
 /**
- * Notizzettel (docs/Plan/skript-notizen-plan.md, Schritt 6): feste Zeichenfläche 4:3 an einer
+ * Notizzettel (docs/seiten/produktionen.md): feste Zeichenfläche 4:3 an einer
  * Stelle im Text. Koordinaten sind Anteile der Zettelbreite – der Zettel wird auf jedem Gerät
  * nur als Ganzes größer oder kleiner, nichts verrutscht.
  */

@@ -25,14 +25,14 @@ aus `src/lib/auth-dev-test-users.ts` (`member@example.com` … `owner@example.co
 
 ## Lokal
 
-```bash
+`bash
 pnpm dev                 # http://localhost:3000 (nicht 127.0.0.1 – next dev blockt fremde Origins)
 pnpm e2e                 # Setup legt Sessions an (e2e/.auth/, ignoriert), dann Tests (alle Viewports)
 pnpm e2e:desktop         # nur chromium (Desktop Chrome, schneller Pfad)
 pnpm e2e:responsive      # nur der Overflow-Test über Handy/Tablet/Desktop
 pnpm e2e:screenshots -- --role admin /mitglieder /mitglieder/profil
 pnpm e2e:screenshots -- --viewport all
-```
+`
 
 Im `next dev`-Betrieb braucht der Test-Login **kein** Secret – geprüft wird es nur in
 Production-Builds. Ein lokales `E2E_LOGIN_SECRET` in `.env` wird von den Skripten ebenfalls
@@ -48,11 +48,11 @@ Der Dev-Modus ist nötig, weil `/api/dev/screenshot-session` außerhalb von `nex
 
 ## Staging
 
-```bash
+`bash
 pnpm e2e:env             # holt das Secret per kubectl nach .env.e2e.local (ignoriert)
 pnpm e2e                 # E2E_BASE_URL kommt aus .env.e2e.local
 pnpm e2e:screenshots -- --role member --viewport tablet-portrait
-```
+`
 
 - `E2E_ROLES=member,admin,owner` wählt die Rollen für das Setup (Standard: `member,admin`).
 - `pnpm e2e:env` braucht einen erreichbaren kubectl-Kontext. Ohne gesetztes `KUBECONFIG` fällt das
@@ -78,12 +78,12 @@ Button sichtbar war).
   Klick ist ausgeschlossen, weil der Button während der Aktion seinen Namen ändert (`AsyncButton`
   zeigt den Ladetext und ist `disabled`) und der Selektor ihn dann nicht mehr findet.
 
-```ts
+`ts
 // e2e/bausteine.spec.ts: „Neu“ öffnet ein Menü – erst danach ist geklickt.
 await clickUntil(page.getByRole("button", { name: "Neu", exact: true }), () =>
   expect(page.getByRole("menuitem", { name: "Probe" })).toBeVisible({ timeout: 2_000 }),
 );
-```
+`
 
 - Nach einer Client-Navigation (`router.push`, `<Link>` mit aktiver Hydration) ist das nicht nötig:
   React rendert die neue Seite im Browser und hängt die Handler sofort an.
@@ -92,14 +92,14 @@ await clickUntil(page.getByRole("button", { name: "Neu", exact: true }), () =>
 
 ## Demo-Daten: Termin mit Bausteinen
 
-Für Terminplanung Phase 6 (`docs/Plan/terminplanung-plan.md`) gibt es einen wiederholbaren Demo-Termin:
+Für Terminplanung Phase 6 (`docs/seiten/proben.md`) gibt es einen wiederholbaren Demo-Termin:
 
-```bash
+`bash
 DATABASE_URL=postgresql://…@localhost:15432/<db> pnpm demo:bausteine           # (neu) anlegen
 DATABASE_URL=postgresql://…@localhost:15432/<db> pnpm demo:bausteine --remove  # entfernen
 DATABASE_URL=postgresql://…@localhost:15432/<db> pnpm demo:lager               # Demo-Lager (Orte, Kiste, Mängel, Prüfungen)
 DATABASE_URL=postgresql://…@localhost:15432/<db> pnpm demo:lager --remove      # entfernen
-```
+`
 
 - Legt „Demo: Stellprobe + Bautag“ (vorgemerkt, in 11 Tagen) mit zwei Szenen, einem Gewerk- und
   einem freien Baustein an; `admin@example.com` wird Leitung des Gewerks. Läuft nur gegen
@@ -108,7 +108,7 @@ DATABASE_URL=postgresql://…@localhost:15432/<db> pnpm demo:lager --remove     
 - Das Skript gibt die Routen und fertige Befehle aus: `pnpm e2e:screenshots … --viewport mobile,desktop`
   und `pnpm ui:check … --steps-file e2e/scenarios/baustein-organisieren.json` (klickt
   „Baustein organisieren“ → Raum → Speichern, liest „Euer Teil …“ zurück).
-- `e2e/plan.spec.ts` prüft den Produktionsplan (docs/Plan/projektplanung-plan.md): legt einen
+- `e2e/plan.spec.ts` prüft den Produktionsplan (docs/seiten/produktionen.md): legt einen
   Meilenstein mit festem Datum im ersten Gewerk an, hängt über „+ Karte“ eine Karte im Board daran,
   hakt den Meilenstein trotz offener Karte ab (Rückfrage) und löscht Karte und Meilenstein wieder.
   Ein zweiter Test prüft die Tabs und die Verwaltungsseite (`/mitglieder/produktionen/verwalten`, alte Adresse `?verwalten=1` leitet um); ein dritter den Wechsler in der Seitenleiste.
@@ -125,10 +125,10 @@ DATABASE_URL=postgresql://…@localhost:15432/<db> pnpm demo:lager --remove     
 
 Für die Ansicht „Meine Termine“ (`docs/seiten/meine-termine.md`) gibt es einen wiederholbaren Satz Demo-Termine:
 
-```bash
+`bash
 pnpm dev:termine           # anlegen bzw. zeitlich neu legen
 pnpm dev:termine --remove  # entfernen
-```
+`
 
 - Legt für `admin@example.com` neun Termine an, damit `/mitglieder/meine-proben` jeden Zustand
   zeigt: zwei Proben am selben Tag, eine gestaffelte Probe mit persönlicher Zeit (Optional), einen
@@ -220,12 +220,16 @@ Layoutfragen, bei denen Chromium und WebKit auseinandergehen
 und legt Screenshots plus `report.json` ab. Gedacht für Prüfungen, bei denen nicht nur ein
 Screenshot gebraucht wird, sondern der Zustand _nach_ einer Interaktion.
 
-```bash
+`bash
+
 # Szenario als Datei
+
 pnpm ui:check /mitglieder/datenportal --steps-file test-results/szenario.json --viewport all
+
 # Einzelne Schritte direkt
+
 pnpm ui:check /mitglieder/proben --viewport mobile --scheme dark --steps '[{"action":"click","target":"button"}]'
-```
+`
 
 Schritte sind Objekte mit `action` und optional `target`, `value`, `name`, `ms`, `fullPage`:
 
@@ -254,9 +258,9 @@ breite Tabellen und Kalender dürfen laut `AGENTS.md` innerhalb ihrer Karte scro
 
 ### Live verfolgen
 
-```bash
+`bash
 pnpm ui:check /mitglieder/proben --headed --slow-mo 200 --keep-open
-```
+`
 
 `--headed` öffnet ein echtes Browserfenster mit normalen Klicks (gemessen ~60 Animation-Frames pro
 Sekunde, auch wenn das Fenster hinter VS Code liegt), `--slow-mo` verlangsamt die Schritte
@@ -280,9 +284,9 @@ Gemeinsame Bausteine (Viewport-Presets, Test-Login, Warten auf Skeletons) liegen
 Für interaktives Debugging durch Claude Code: den Playwright-MCP nur im lokalen
 Scope registrieren (nicht in `.mcp.json` committen):
 
-```bash
+`bash
 claude mcp add playwright --scope local -- npx @playwright/mcp@latest
-```
+`
 
 Anmelden: im MCP-Browser `/api/dev/screenshot-session?role=admin&target=/mitglieder`
 öffnen (lokal). Auf Staging braucht die Route den Header – dort die Skripte oben

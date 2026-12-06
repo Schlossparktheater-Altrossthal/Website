@@ -21,7 +21,7 @@ import { createPublicId } from "@/lib/inventory/public-id";
 import { requireInventoryAccess } from "@/lib/inventory/service";
 import { prisma } from "@/lib/prisma";
 
-/** Lager-Projekte (docs/Plan/lager-typen-projekte-plan.md, Phase 6). */
+/** Lager-Projekte (docs/seiten/lager.md). */
 
 const dateOnly = z.string().transform((value, ctx) => {
   const date = parseDateOnly(value);

@@ -1,7 +1,7 @@
 import type { ScriptPart } from "../types";
 
 /**
- * Abschnitte zum Lernen (docs/Plan/lernmodus-plan.md). Reine Logik ohne Prisma, damit Leser-Client
+ * Abschnitte zum Lernen (docs/seiten/produktionen.md). Reine Logik ohne Prisma, damit Leser-Client
  * und Server dieselben Abschnitte bilden.
  */
 

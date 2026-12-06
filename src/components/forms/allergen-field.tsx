@@ -74,7 +74,7 @@ type AllergenFieldProps = {
 };
 
 /**
- * Eingabefeld mit Vorschlägen aus der Lebensmittel-Taxonomie (docs/Plan/ernaehrung-rezepte-ui-plan.md).
+ * Eingabefeld mit Vorschlägen aus der Lebensmittel-Taxonomie (docs/seiten/verpflegung.md).
  * Freitext bleibt möglich und wird beim Speichern automatisch zugeordnet oder als „wird geprüft“
  * markiert. Tippen filtert, Pfeiltasten wählen aus, Enter übernimmt.
  */

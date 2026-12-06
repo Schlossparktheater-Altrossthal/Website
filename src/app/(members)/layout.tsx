@@ -142,7 +142,7 @@ export default async function MembersLayout({ children }: { children: React.Reac
   // In der Seitensteuerung ausgeblendete Seiten sind nur mit dem Pages-Recht erreichbar.
   const canBypassPageVisibility = permissions.includes(PAGE_VISIBILITY_BYPASS_PERMISSION);
   const pathname = (await headers()).get(MEMBERS_PATHNAME_HEADER);
-  // Regie-Ansicht (docs/Plan/regie-plan.md): ohne Menü, alles läuft über das Regie-Dashboard.
+  // Regie-Ansicht (docs/regie-zugang.md): ohne Menü, alles läuft über das Regie-Dashboard.
   const directionView = viewSettings?.directionView === true;
   if (directionView && pathname && !isDirectionViewPathAllowed(pathname)) {
     redirect(DIRECTION_HOME_PATH);

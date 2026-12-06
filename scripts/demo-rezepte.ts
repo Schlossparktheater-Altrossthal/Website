@@ -1,4 +1,4 @@
-// Demo-Rezepte für lokales Testen und Screenshots (docs/Plan/ernaehrung-rezepte-ui-plan.md).
+// Demo-Rezepte für lokales Testen und Screenshots (docs/seiten/verpflegung.md).
 //
 //   DATABASE_URL=… pnpm demo:rezepte [--email <nutzer>]   # anlegen bzw. neu anlegen
 //   DATABASE_URL=… pnpm demo:rezepte --remove             # wieder entfernen

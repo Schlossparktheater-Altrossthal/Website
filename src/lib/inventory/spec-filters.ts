@@ -1,5 +1,5 @@
 /**
- * Merkmal-Filter der Bestandsübersicht (docs/Plan/lager-kategorien-plan.md, Phase 5) – ohne
+ * Merkmal-Filter der Bestandsübersicht (docs/seiten/lager.md) – ohne
  * Server-Abhängigkeiten. In der URL stehen sie lesbar in der Einheit des Merkmals:
  *
  *   m.gewicht=~10         höchstens 10 (kg)      m.leistung=500~   mindestens 500 (W)

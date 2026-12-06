@@ -70,7 +70,7 @@ function useAction() {
   return [pending, run] as const;
 }
 
-/** Reiter „Rollen“: Skript-Rollen pflegen (docs/Plan/skript-uebernahme-plan.md). */
+/** Reiter „Rollen“: Skript-Rollen pflegen (docs/seiten/produktionen.md). */
 export function ScriptRoles({ data }: { data: ScriptRoleAdminData }) {
   const [openId, setOpenId] = React.useState<string | null>(null);
   const [groupId, setGroupId] = React.useState<string | null>(null);

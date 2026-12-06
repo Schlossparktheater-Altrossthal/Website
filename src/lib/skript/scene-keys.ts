@@ -1,5 +1,5 @@
 /**
- * Stabile Szenen über Fassungen (docs/Plan/skript-uebernahme-plan.md, Phase 4): Eine Szene erbt den
+ * Stabile Szenen über Fassungen (docs/seiten/produktionen.md): Eine Szene erbt den
  * Schlüssel der Vorfassungs-Szene, aus der die meisten ihrer Absätze (`lineageId`) stammen. Jeder
  * Schlüssel geht höchstens an eine Szene – bei geteilten Szenen an die mit den meisten Treffern.
  * Ohne Treffer zählt der gleiche Titel.

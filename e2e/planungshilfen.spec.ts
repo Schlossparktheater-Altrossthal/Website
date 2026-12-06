@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { clickUntil } from "./helpers";
 import { authFile } from "./env";
 
-// Planungshilfen der Terminplanung (docs/Plan/planungshilfen-terminplanung-plan.md):
+// Planungshilfen der Terminplanung (docs/seiten/proben.md):
 // Tagesblatt mit „Probbar“ und Wochenbelastung, Ansichten Szenen und Personen.
 // Nur lesend – legt nichts an, läuft also auch auf Staging.
 

@@ -30,7 +30,7 @@ import { readStored, writeStored } from "../shared";
 import type { AnnotationStore } from "./use-annotations";
 
 /**
- * Werkzeugleiste im Notizmodus (docs/Plan/skript-notizen-plan.md, Schritt 3): Stellen-Zeichen
+ * Werkzeugleiste im Notizmodus (docs/seiten/produktionen.md): Stellen-Zeichen
  * (Pause, Atmer …) antippen oder in den Text ziehen, Bereichs-Zeichen (Betonung, lauter …) auf
  * die Auswahl anwenden. Gleiches Zeichen nochmal = entfernen.
  */

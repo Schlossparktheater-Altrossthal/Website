@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Kartenbüro für Zugänge ohne Mitgliedskonto (docs/Plan/kartenbuchung-plan.md, K8). */
+/** Kartenbüro für Zugänge ohne Mitgliedskonto. */
 export default async function BoxOfficeLayout({ children }: { children: ReactNode }) {
   const actor = await getTicketActor();
   return (

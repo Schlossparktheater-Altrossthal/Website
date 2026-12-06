@@ -8,7 +8,7 @@ Dieser Leitfaden bündelt die aktualisierten Design Tokens, Typografie- und Spac
 - **Formulare:** react-hook-form + zod
 - **Icons:** lucide-react
 - **Realtime:** Socket.io Hooks (`@/hooks/useRealtime`)
-- **Themes:** Farben, Schriften, Radius und Schatten kommen aus dem aktiven Website-Theme im tweakcn-/shadcn-Format (Mitglieder → Website & Theme). Themes lassen sich von [tweakcn.com](https://tweakcn.com) importieren und als `theme.css` exportieren. Details: `docs/Plan/tweakcn-theming-plan.md`, Code in `src/lib/theme/`.
+- **Themes:** Farben, Schriften, Radius und Schatten kommen aus dem aktiven Website-Theme im tweakcn-/shadcn-Format (Mitglieder → Website & Theme). Themes lassen sich von [tweakcn.com](https://tweakcn.com) importieren und als `theme.css` exportieren. Details: `docs/website-theme-management.md`, Code in `src/lib/theme/`.
 
 ## Farbpalette
 
@@ -115,30 +115,30 @@ Der Mitgliederbereich nutzt ein spezialisiertes Container-System, das in `global
 
 **❌ NICHT tun:**
 
-```tsx
+`tsx
 // FALSCH - doppeltes Padding!
 <div className="mx-auto px-4 py-6 sm:px-6 lg:px-8">
   <PageHeader />
   <Content />
 </div>
-```
+`
 
 **✅ Richtig:**
 
-```tsx
+`tsx
 // Korrekt - MembersAppShell kümmert sich um Container
 <>
-  <PageHeader />
-  <Content />
+<PageHeader />
+<Content />
 </>
 
 // Oder mit Custom Layout:
 <>
-  <MembersContentLayout width="full" padding="compact" />
-  <PageHeader />
-  <Content />
+<MembersContentLayout width="full" padding="compact" />
+<PageHeader />
+<Content />
 </>
-```
+`
 
 **Status Quo (Stand: Oktober 2026):**
 Zwei Stellen nutzen explizit `<MembersContentLayout>`:
@@ -229,19 +229,19 @@ vereinzelt `rounded-xl` außerhalb von Cards. **Rahmen:** `border-border`, abges
 
 **Beispiel:**
 
-```tsx
+`tsx
 <PageHeader
-  title="Probenplanung"
-  description="Termine anlegen, veröffentlichen und Rückmeldungen im Blick behalten."
-  status={<Badge variant="info">Planung aktiv</Badge>}
-  quickActions={<Button size="sm">Neue Probe</Button>}
+title="Probenplanung"
+description="Termine anlegen, veröffentlichen und Rückmeldungen im Blick behalten."
+status={<Badge variant="info">Planung aktiv</Badge>}
+quickActions={<Button size="sm">Neue Probe</Button>}
 />;
 
 {
-  /* Hauptinhalt folgt im Section-Bereich */
+/* Hauptinhalt folgt im Section-Bereich */
 }
 <div className="space-y-6">…</div>;
-```
+`
 
 ### Buttons (`@/components/ui/button`)
 
@@ -259,7 +259,7 @@ vereinzelt `rounded-xl` außerhalb von Cards. **Rahmen:** `border-border`, abges
 - **Abstände:** Bei Buttons mit Icon und Text kein zusätzliches Padding setzen – die Komponenten bringen bereits konsistente `gap`- und Paddingwerte mit. Für Sonderfälle kann ein Wrapper-`span` die Reihenfolge oder Animationen steuern.
 - **Beispiel:**
 
-```tsx
+`tsx
 import { Button } from "@/components/ui/button";
 import { CalendarCog } from "lucide-react";
 
@@ -267,7 +267,7 @@ import { CalendarCog } from "lucide-react";
   <CalendarCog aria-hidden className="h-4 w-4" />
   <span className="sr-only sm:not-sr-only">Probenplanung</span>
 </Button>;
-```
+`
 
 ### Seiten-Icons
 
@@ -395,21 +395,21 @@ Die neuen Utilities werden in `src/app/globals.css` gepflegt und können auch di
 
 **❌ Vermeide hard-coded Farben:**
 
-```tsx
+`tsx
 // FALSCH - funktioniert nicht im Dark Mode
 <div className="bg-white border-slate-200 text-slate-900">
 <div className="bg-slate-50 text-slate-600">
 <span className="text-gray-500">
-```
+`
 
 **✅ Nutze semantische Design-Tokens:**
 
-```tsx
+`tsx
 // KORREKT - passt sich automatisch an Light/Dark Mode an
 <div className="bg-card border-border text-card-foreground">
 <div className="bg-muted text-muted-foreground">
 <span className="text-muted-foreground">
-```
+`
 
 ### Farb-Token Mapping
 
@@ -439,7 +439,7 @@ Die neuen Utilities werden in `src/app/globals.css` gepflegt und können auch di
 
 Für Status-Indikatoren nutze die semantischen Tokens statt direkter Farbnamen:
 
-```tsx
+`tsx
 // ✅ Erfolg
 <Badge variant="success">Erfolgreich</Badge>
 <div className="bg-success/15 text-success border-success/40">
@@ -455,18 +455,18 @@ Für Status-Indikatoren nutze die semantischen Tokens statt direkter Farbnamen:
 // ✅ Info
 <Badge variant="info">Information</Badge>
 <div className="bg-info/15 text-info border-info/40">
-```
+`
 
 **Hinweisboxen** nutzen die abgeschwächte Form mit `-foreground`-Text:
 
-```tsx
+`tsx
 // Erfolg
 <div className="border-success/40 bg-success/10 text-success-foreground rounded-lg p-4">
 // Warnung
 <div className="border-warning/50 bg-warning/10 text-warning-foreground rounded-lg p-4">
 // Fehler
 <div className="border-destructive/40 bg-destructive/10 text-destructive rounded-lg p-4">
-```
+`
 
 ### Kategorie- und Identitätsfarben
 
@@ -489,49 +489,49 @@ Für bestehende Komponenten mit vielen hard-coded Farben kann eine CSS-Override-
 
 **Beispiel (ehemals `sperrliste-styles.css`)**
 
-```css
+`css
 @layer components {
-  .sperrlisten-overview {
-    color-scheme: light dark;
-  }
-
-  /* Map hard-coded Tailwind classes to design tokens */
-  .sperrlisten-overview .bg-white,
-  .sperrlisten-overview .bg-white\/80 {
-    background-color: hsl(var(--card)) !important;
-  }
-
-  .sperrlisten-overview .bg-slate-50,
-  .sperrlisten-overview .bg-slate-100 {
-    background-color: hsl(var(--muted) / 0.4) !important;
-  }
-
-  .sperrlisten-overview .border-slate-200,
-  .sperrlisten-overview .border-slate-300 {
-    border-color: hsl(var(--border) / 0.6) !important;
-  }
-
-  .sperrlisten-overview .text-slate-900,
-  .sperrlisten-overview .text-slate-800 {
-    color: hsl(var(--foreground)) !important;
-  }
-
-  .sperrlisten-overview .text-slate-600,
-  .sperrlisten-overview .text-slate-500 {
-    color: hsl(var(--muted-foreground)) !important;
-  }
+.sperrlisten-overview {
+color-scheme: light dark;
 }
-```
+
+/* Map hard-coded Tailwind classes to design tokens */
+.sperrlisten-overview .bg-white,
+.sperrlisten-overview .bg-white\/80 {
+background-color: hsl(var(--card)) !important;
+}
+
+.sperrlisten-overview .bg-slate-50,
+.sperrlisten-overview .bg-slate-100 {
+background-color: hsl(var(--muted) / 0.4) !important;
+}
+
+.sperrlisten-overview .border-slate-200,
+.sperrlisten-overview .border-slate-300 {
+border-color: hsl(var(--border) / 0.6) !important;
+}
+
+.sperrlisten-overview .text-slate-900,
+.sperrlisten-overview .text-slate-800 {
+color: hsl(var(--foreground)) !important;
+}
+
+.sperrlisten-overview .text-slate-600,
+.sperrlisten-overview .text-slate-500 {
+color: hsl(var(--muted-foreground)) !important;
+}
+}
+`
 
 **Verwendung:**
 
-```tsx
+`tsx
 // Wrapper mit CSS-Klasse für Overrides
 <div className="sperrlisten-overview">
   {/* Alle child-Elemente mit hard-coded Farben werden automatisch gemappt */}
   <div className="bg-white border-slate-200 text-slate-900">Content</div>
 </div>
-```
+`
 
 **⚠️ Hinweis:** Diese Strategie sollte nur für Legacy-Code verwendet werden. Neue Komponenten sollten von Anfang an Design-Tokens verwenden.
 
@@ -539,17 +539,17 @@ Für bestehende Komponenten mit vielen hard-coded Farben kann eine CSS-Override-
 
 ### 1. Grundstruktur
 
-```tsx
+`tsx
 import { PageHeader } from "@/components/members/page-header";
 import { SectionNav } from "@/components/ui/section-nav";
 
 export default async function MeineSeitePage({ searchParams }) {
-  const { ansicht } = await searchParams;
-  const view = ansicht === "zweite" ? "zweite" : "erste";
+const { ansicht } = await searchParams;
+const view = ansicht === "zweite" ? "zweite" : "erste";
 
-  return (
-    <div className="space-y-6">
-      <PageHeader title="Seitentitel" description="Kurze Beschreibung der Seite" />
+return (
+<div className="space-y-6">
+<PageHeader title="Seitentitel" description="Kurze Beschreibung der Seite" />
 
       <SectionNav
         activeId={view}
@@ -566,31 +566,33 @@ export default async function MeineSeitePage({ searchParams }) {
       {/* Werkzeugzeile: Suche links, primäre Aktion rechts – einzeilig */}
       <section className="space-y-4">{/* Komponenten */}</section>
     </div>
-  );
+
+);
 }
-```
+`
 
 ### 2. Custom Layout (optional)
 
 Falls eine Seite eine andere Container-Breite oder Paddings benötigt:
 
-```tsx
+`tsx
 import { MembersContentLayout } from "@/components/members/members-app-shell";
 
 export default function BrEiteSeite() {
-  return (
-    <>
-      {/* Layout-Config registrieren */}
-      <MembersContentLayout width="full" padding="compact" />
+return (
+<>
+{/* Layout-Config registrieren */}
+<MembersContentLayout width="full" padding="compact" />
 
       <div className="space-y-6">
         <PageHeader title="Breite Ansicht" />
         {/* Content */}
       </div>
     </>
-  );
+
+);
 }
-```
+`
 
 ### 3. Typische Fehler vermeiden
 
@@ -610,18 +612,18 @@ export default function BrEiteSeite() {
 
 ### 4. Komponenten-Patterns
 
-```tsx
+`tsx
 // Card mit korrekten Design-Tokens
 <Card className="border-border/60 bg-card shadow-sm">
-  <CardHeader>
-    <CardTitle className="text-foreground">Titel</CardTitle>
-    <CardDescription className="text-muted-foreground">
-      Beschreibung
-    </CardDescription>
-  </CardHeader>
-  <CardContent>
-    {/* Content */}
-  </CardContent>
+<CardHeader>
+<CardTitle className="text-foreground">Titel</CardTitle>
+<CardDescription className="text-muted-foreground">
+Beschreibung
+</CardDescription>
+</CardHeader>
+<CardContent>
+{/* Content */}
+</CardContent>
 </Card>
 
 // Badge mit Varianten
@@ -631,14 +633,14 @@ export default function BrEiteSeite() {
 
 // Button mit Icons
 <Button variant="outline" size="sm">
-  <CalendarIcon className="h-4 w-4" aria-hidden />
-  <span>Kalender</span>
+<CalendarIcon className="h-4 w-4" aria-hidden />
+<span>Kalender</span>
 </Button>
-```
+`
 
 ### 5. Responsive Design
 
-```tsx
+`tsx
 // Mobile-first approach
 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
   <div className="space-y-1">
@@ -649,7 +651,7 @@ export default function BrEiteSeite() {
     <Button size="sm">Aktion</Button>
   </div>
 </div>
-```
+`
 
 ### 6. Seiten-Muster der acht Hauptbereiche
 

@@ -11,7 +11,7 @@ import { prisma } from "@/lib/prisma";
 
 import { resetItState, signInAsAdmin } from "./harness";
 
-// Sets und Projekt-Verfügbarkeit (docs/Plan/lager-typen-projekte-plan.md, Phase 6–8).
+// Sets und Projekt-Verfügbarkeit (docs/seiten/lager.md).
 describe("Lager: Sets und Projekte", () => {
   beforeEach(resetItState);
 

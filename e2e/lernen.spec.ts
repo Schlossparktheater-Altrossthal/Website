@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { authFile } from "./env";
 import { clickUntil } from "./helpers";
 
-// Lernmodus (docs/Plan/lernmodus-plan.md): braucht eine freigegebene Fassung im aktiven Stück.
+// Lernmodus (docs/seiten/produktionen.md): braucht eine freigegebene Fassung im aktiven Stück.
 // Der Lernstand des Testnutzers wird am Ende über die Einstellungen wieder zurückgesetzt.
 
 const SKRIPT = "/mitglieder/produktionen/stueck?ansicht=skript";

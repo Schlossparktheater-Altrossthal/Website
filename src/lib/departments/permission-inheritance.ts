@@ -23,7 +23,7 @@ export type DepartmentOverride = {
 };
 
 /**
- * Wirksame Rechte aus Gewerk-Mitgliedschaften (gewerke-plan.md, E6):
+ * Wirksame Rechte aus Gewerk-Mitgliedschaften (docs/seiten/gewerke.md):
  * Blaupausen-Recht für die eigene Rolle + `grant` − `revoke` des Gewerks.
  * Abweichungen gelten für alle Mitglieder des Gewerks, unabhängig von der Rolle.
  */

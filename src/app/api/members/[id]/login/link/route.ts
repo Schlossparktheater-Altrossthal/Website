@@ -17,7 +17,7 @@ const logger = createLogger("authentik-member-login");
 const LINK_MINUTES = 30;
 
 /**
- * Anmeldelink ohne Passwort (docs/Plan/regie-plan.md, Phase 2): legt das
+ * Anmeldelink ohne Passwort (docs/regie-zugang.md): legt das
  * Theater-Konto bei Bedarf an und liefert einen Einmal-Link, über den die
  * Person einen Passkey einrichtet. Der Admin schickt ihn per Messenger oder
  * lässt ihn vor Ort als QR-Code scannen.

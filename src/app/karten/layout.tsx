@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Öffentliche Kartenseiten ohne Login (docs/Plan/kartenbuchung-plan.md). */
+/** Öffentliche Kartenseiten ohne Login. */
 export default function PublicTicketsLayout({ children }: { children: ReactNode }) {
   const website = publicWebsiteUrl();
   return (

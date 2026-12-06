@@ -30,7 +30,7 @@ Die Rechte sind produktionsbezogen und greifen nur bei Mitgliedschaft in der jew
 | Abneigungen & Besonderheiten  | eine Zeile je Eintrag | Name, Rollen, Besonderheit, Notiz                                                                                                                                                            |
 
 - Die Quelle „Abneigungen" ist bewusst eigenständig: Ein Bericht „wer isst was nicht" braucht damit
-  keine Allergiedaten (Entscheidung E10 in `docs/Plan/ernaehrung-allergien-plan.md`).
+  keine Allergiedaten (Entscheidung E10 in `docs/seiten/profil.md`).
 - **Art** unterscheidet Allergie, Unverträglichkeit und Sonstiges; **Spuren** liest den
   dreiwertigen Zustand als Text („unproblematisch", „gefährlich", „nicht angegeben"); „nicht
   angegeben" heißt für die Küche ungeklärt und wird strikt behandelt.

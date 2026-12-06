@@ -175,7 +175,7 @@ function getContentClasses(layout: MembersContentLayoutState) {
 
 interface MembersAppShellProps {
   children: React.ReactNode;
-  /** Regie-Ansicht (docs/Plan/regie-plan.md): ohne Seitenleiste und Bottom-Leiste. */
+  /** Regie-Ansicht (docs/regie-zugang.md): ohne Seitenleiste und Bottom-Leiste. */
   directionView?: boolean;
   permissions: readonly string[];
   activeProduction?: { id: string; title: string | null; year: number };

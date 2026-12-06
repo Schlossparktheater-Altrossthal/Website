@@ -11,7 +11,7 @@ import {
   type ProductionActionResult,
 } from "@/lib/produktionen/actions-helpers";
 
-/** Rollen im Stück zusammenführen (docs/Plan/skript-uebernahme-plan.md, Phase 6). */
+/** Rollen im Stück zusammenführen (docs/seiten/produktionen.md). */
 
 const id = z.string().min(1).max(64);
 

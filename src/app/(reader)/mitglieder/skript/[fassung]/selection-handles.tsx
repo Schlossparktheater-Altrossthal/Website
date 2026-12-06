@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { wordRefAt, type WordRef } from "./use-word-drag";
 
 /**
- * Anfasser an Anfang und Ende der Auswahl im Notizmodus (docs/Plan/skript-notizen-plan.md):
+ * Anfasser an Anfang und Ende der Auswahl im Notizmodus (docs/seiten/produktionen.md):
  * wie die gewohnte Textauswahl am Handy, nur ohne System-Menü. Die Griffe beanspruchen die
  * Berührung für sich (`touch-action: none`), Wischen daneben scrollt weiter.
  */

@@ -7,7 +7,7 @@ import { SCRIPT_READ_PERMISSION } from "@/lib/skript/service";
 
 import { LearnApp } from "./learn-app";
 
-/** Lernmodus eines Stücks: neueste freigegebene Fassung (docs/Plan/lernmodus-plan.md, L7). */
+/** Lernmodus eines Stücks: neueste freigegebene Fassung (docs/seiten/produktionen.md). */
 export default async function LearnPage({ params }: { params: Promise<{ showId: string }> }) {
   const session = await requireAuth();
   const { showId } = await params;

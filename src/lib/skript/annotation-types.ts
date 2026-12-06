@@ -17,7 +17,7 @@ export type AnnotationState =
   | "orphaned";
 
 /**
- * Zeichen im Text (docs/Plan/skript-notizen-plan.md, Schritt 3). `point`: sitzt an einer Stelle
+ * Zeichen im Text (docs/seiten/produktionen.md). `point`: sitzt an einer Stelle
  * zwischen Wörtern (Anfang = Ende), sonst gilt es für einen Bereich.
  */
 export const SCRIPT_SIGNS = {
@@ -79,7 +79,7 @@ export const INK_COLORS = ["schwarz", "rot", "blau", "gruen"] as const;
 export type InkColor = (typeof INK_COLORS)[number];
 
 /**
- * Ein Strich: Punkte `[x, y, Druck, Neigung]`. Auf dem Notizzettel (docs/Plan/skript-notizen-plan.md,
+ * Ein Strich: Punkte `[x, y, Druck, Neigung]`. Auf dem Notizzettel (docs/seiten/produktionen.md,
  * Schritt 6) sind x und y Anteile der Zettelbreite (x 0–1, y 0–SKETCH_HEIGHT), die Stärke ebenso.
  * Alte Zeichnungen (Phase 9) lagen frei über dem Text: x als Anteil der Absatzbreite, y und Stärke
  * in em – sie werden beim Lesen mit `legacyToCanvas` auf einen Zettel umgerechnet.

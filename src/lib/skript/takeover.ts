@@ -18,7 +18,7 @@ import {
 } from "./takeover-plan";
 
 /**
- * Übernahme-Assistent „Ins Stück übernehmen“ (docs/Plan/skript-uebernahme-plan.md, Phase 7).
+ * Übernahme-Assistent „Ins Stück übernehmen“ (docs/seiten/produktionen.md).
  * Drei Schritte: Szenen, Rollen, Auftritte. Löscht nie eine Szene oder Rolle; Auftritte entfernt
  * er nur, wenn sie aus einer früheren Übernahme stammen und ausdrücklich gewählt sind.
  */

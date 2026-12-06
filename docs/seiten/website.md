@@ -58,7 +58,7 @@ Der öffentliche Auftritt läuft auf Drupal. Die frühere Steuerung öffentliche
 - Persönliche Darstellung: `WebsiteTheme.memberSelectable` gibt ein Theme fürs Profil frei,
   `User.colorModePreference`/`themePreferenceId` speichern die Wahl
   (`/api/profile/appearance`); das Root-Layout wendet sie an. Plan:
-  `docs/Plan/theme-plan.md`.
+  `docs/seiten/website.md`.
 - Der Theme-Editor arbeitet mit OKLCH-Werten. Es gibt keinen eigenen Token-Build-Schritt:
   Farben, Radius und Schatten kommen aus `src/lib/theme/` (tweakcn-Format) und werden vom
   `ThemeStyleRegistry` im Root-Layout als CSS-Variablen ausgegeben. Die Doku-Swatches erzeugt

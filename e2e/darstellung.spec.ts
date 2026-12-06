@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { authFile } from "./env";
 import { clickUntil } from "./helpers";
 
-// Theme-Seite und persönliche Darstellung im Profil (docs/Plan/theme-plan.md).
+// Theme-Seite und persönliche Darstellung im Profil (docs/seiten/website.md).
 
 test.describe("als admin", () => {
   test.use({ storageState: authFile("admin") });

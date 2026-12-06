@@ -52,4 +52,4 @@ einspaltig.
 
 Karte „Wünsche der Regie“ auf dem Dashboard, wenn an die Person, ihre Rollen oder Gewerke offene
 Wünsche gehen. Vollansicht `/mitglieder/wuensche` (annehmen, erledigt, ablehnen mit Grund;
-Ablehnen im Gewerk nur Leitung). Plan: `docs/Plan/wuensche-plan.md`.
+Ablehnen im Gewerk nur Leitung). Plan: `docs/seiten/dashboard.md`.

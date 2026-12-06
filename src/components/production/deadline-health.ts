@@ -1,7 +1,7 @@
 import type { MilestoneHealth } from "@/lib/planning/schedule";
 
 /**
- * Eine Farbsprache für Fristen (docs/Plan/projektplanung-plan.md, Grundregel 2):
+ * Eine Farbsprache für Fristen (docs/seiten/produktionen.md):
  * grün im Plan · gelb wenig Puffer · rot überfällig/kritisch · grau erledigt.
  */
 export const HEALTH_DOT: Record<MilestoneHealth, string> = {

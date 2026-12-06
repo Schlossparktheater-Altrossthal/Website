@@ -26,7 +26,7 @@ export type ReaderBlock = {
   kind: ScriptBlockKind;
   speaker: string | null;
   roleIds: string[];
-  /** Bei Gruppenrollen („Alle“): wer hier mitspricht (docs/Plan/skript-uebernahme-plan.md). */
+  /** Bei Gruppenrollen („Alle“): wer hier mitspricht (docs/seiten/produktionen.md). */
   memberRoleIds: string[];
   parts: ScriptPart[];
   words: number;

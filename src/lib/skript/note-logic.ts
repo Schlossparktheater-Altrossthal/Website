@@ -1,5 +1,5 @@
 /**
- * Auswahl im Notizmodus des Lesers (docs/Plan/skript-notizen-plan.md, Schritt 2): Wörter per
+ * Auswahl im Notizmodus des Lesers (docs/seiten/produktionen.md): Wörter per
  * Antippen statt System-Textauswahl. Reine Funktionen auf dem Text eines Absatz-Teils.
  */
 

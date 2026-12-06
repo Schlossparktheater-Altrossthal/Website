@@ -8,7 +8,7 @@ import { invalidateTaxonIndex, loadTaxonIndex } from "@/lib/food/taxonomy/store"
 import { prisma } from "@/lib/prisma";
 
 /**
- * Pflegeliste ungeklärter Allergie-Angaben (docs/Plan/ernaehrung-rezepte-ui-plan.md, Phase 3).
+ * Pflegeliste ungeklärter Allergie-Angaben (docs/seiten/verpflegung.md).
  * Gezeigt werden nur Texte und Anzahlen, keine Namen – für die Zuordnung reicht der Text.
  * Jede Zuordnung wird als bestätigter Alias gespeichert und gilt danach automatisch.
  */

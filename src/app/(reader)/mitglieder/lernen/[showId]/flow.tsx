@@ -53,7 +53,7 @@ import { isSpoken, speakerLabel } from "@/lib/skript/types";
 const MIN_ANSWER_MS = 1500;
 
 /**
- * Szenenfluss (docs/Plan/lernmodus-plan.md): Die Szene läuft wie im Leser, fremde Repliken
+ * Szenenfluss (docs/seiten/produktionen.md): Die Szene läuft wie im Leser, fremde Repliken
  * sichtbar (optional vorgelesen), eigene Abschnitte verdeckt; erst nach „Weiter“ erscheint der
  * Text bis zum nächsten eigenen Abschnitt.
  */

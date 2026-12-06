@@ -48,7 +48,7 @@ export function milestoneMeta(milestone: PlanMilestone): string {
 }
 
 /**
- * Mobile Agenda ab heute (docs/Plan/projektplanung-plan.md, „Mobil – Agenda“): Gruppen nach
+ * Mobile Agenda ab heute (docs/seiten/produktionen.md): Gruppen nach
  * Woche, Zeilen im Stil von „Nächste Termine“, Proben grau dazwischen als Kontext.
  */
 export function PlanAgenda({

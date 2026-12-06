@@ -4,7 +4,7 @@ import { buildLocationLabeler, locationSubtreeIds } from "@/lib/inventory/servic
 import { prisma } from "@/lib/prisma";
 
 /**
- * Abgleich einer Inventur (docs/Plan/inventar-plan.md, Phase 6).
+ * Abgleich einer Inventur (docs/seiten/lager.md).
  *
  * Erwartet wird alles, was laut System im Umfang liegt (Bereich und/oder Ort samt Unterorten).
  * Gezählt wird, was gescannt wurde – mit dem Lagerplatz, der beim Scannen als „Zone“ galt.

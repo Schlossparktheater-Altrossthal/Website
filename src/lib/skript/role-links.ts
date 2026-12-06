@@ -2,7 +2,7 @@ import { roleKey } from "./roles";
 
 /**
  * Skript-Rolle ↔ Besetzung und Gruppenrollen („Alle“, „Chor“) – reine Logik ohne DB
- * (docs/Plan/skript-uebernahme-plan.md).
+ * (docs/seiten/produktionen.md).
  */
 
 export type RoleKind = "person" | "group" | "ignore";

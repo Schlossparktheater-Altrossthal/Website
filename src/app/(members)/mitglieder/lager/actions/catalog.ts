@@ -21,7 +21,7 @@ import {
 } from "@/lib/inventory/specs";
 import { prisma } from "@/lib/prisma";
 
-/** Katalogpflege: Kategorienbaum und Merkmale (docs/Plan/lager-typen-projekte-plan.md, Phase 5). */
+/** Katalogpflege: Kategorienbaum und Merkmale (docs/seiten/lager.md). */
 
 const CATALOG_PATH = `${INVENTORY_BASE_PATH}/katalog`;
 

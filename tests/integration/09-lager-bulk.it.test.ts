@@ -12,7 +12,7 @@ import { prisma } from "@/lib/prisma";
 
 import { resetItState, signInAsAdmin } from "./harness";
 
-// Sammelerfassung im Lager (docs/Plan/lager-tabelle-plan.md, Phase 1).
+// Sammelerfassung im Lager (docs/seiten/lager.md).
 describe("Lager: Sammelerfassung", () => {
   beforeEach(resetItState);
 

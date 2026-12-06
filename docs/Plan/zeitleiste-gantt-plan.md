@@ -1,7 +1,7 @@
 # Plan: Zeitleiste des Produktionsplans als Gantt-Ansicht
 
 Stand: 2026-10-30. Entscheidungen E1–E4 wie vorgeschlagen getroffen; Phase 1–5 auf main/Staging (da7dcc6f, 28d20e4b, 5e4e4482, 4749e9d6), offen: PDF im Gantt-Layout, E2E Ziehen, Abnahme/Release. Nachfolger der Zeitleiste aus
-`docs/Plan/projektplanung-plan.md`.
+den Projektplan (Git-Historie).
 
 ## Ziel
 
@@ -79,7 +79,7 @@ Dauer, eine Zeile pro Aufgabe, gruppiert nach Gewerk, Bearbeiten direkt im Diagr
 
 | #   | Frage                                                                                            | Vorschlag                      |
 | --- | ------------------------------------------------------------------------------------------------ | ------------------------------ |
-| E1  | Dauern einführen? `projektplanung-plan.md` schloss „Dauern pro Aufgabe“ bewusst aus              | Ja, optional (Standard 0)      |
+| E1  | Dauern einführen? Der Projektplan (Git-Historie) schloss „Dauern pro Aufgabe“ bewusst aus        | Ja, optional (Standard 0)      |
 | E2  | Gewerke-Karten (`DepartmentTask`) mit Fälligkeit als Unterzeilen unter ihrem Meilenstein zeigen? | Ja, eingeklappt                |
 | E3  | Eigene SVG-Umsetzung oder Bibliothek?                                                            | Eigene (Tokens, Touch, Lizenz) |
 | E4  | Zeile „Proben“ behalten oder als Band unter der Achse?                                           | Band                           |

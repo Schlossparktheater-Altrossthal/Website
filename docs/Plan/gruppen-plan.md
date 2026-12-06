@@ -1,7 +1,7 @@
 # Gruppen im Skript – Plan (2026-11-14)
 
 Anlass: Im Skript steht „Alle“, gemeint ist aber oft nur ein Teil des Ensembles. Die Technik dafür
-gibt es seit v1.21.0 (`ScriptGroupRule`, siehe `skript-uebernahme-plan.md`, Abschnitt Gruppenrollen).
+gibt es seit v1.21.0 (`ScriptGroupRule`, siehe Skript-Übernahme-Plan (Git-Historie), Abschnitt Gruppenrollen).
 Sie wurde aber nicht gefunden.
 
 ## Ist-Stand
@@ -74,7 +74,7 @@ weil die Auflösung dort schon passiert; Stück-Rollen kommen über `ScriptRoleL
 - E3: „spricht mit …“ sehen alle.
 - Neu: Hauptproblem ist, dass „Alle“-Passagen im Leser/Lernmodus Leuten angezeigt werden, die
   nicht gemeint sind. Neue Gruppen starten deshalb mit „wer in der Szene ist“ statt „alle
-  Besetzten“ (ersetzt E-U1 aus `skript-uebernahme-plan.md`). Bestehende Gruppen bleiben, wie sie
+  Besetzten“ (ersetzt E-U1 aus dem Skript-Übernahme-Plan, Git-Historie). Bestehende Gruppen bleiben, wie sie
   sind – „Alle Besetzten“ bei Bedarf von Hand umstellen.
 - Umsetzung abweichend vom Entwurf oben: eigene Tabelle `ScriptGroupSetRule` statt `memberSetId`
   an `ScriptGroupRule` – Zusammenführen/Rückgängig bleiben unverändert, Personengruppen werden beim

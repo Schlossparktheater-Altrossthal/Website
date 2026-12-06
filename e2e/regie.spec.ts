@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { clickUntil } from "./helpers";
 import { authFile } from "./env";
 
-// Regie-Dashboard (docs/Plan/regie-plan.md): Karten, Lese-Ansichten, PDFs, Probenmappe und
+// Regie-Dashboard (docs/regie-zugang.md): Karten, Lese-Ansichten, PDFs, Probenmappe und
 // Wunsch-Eingabe. Nur lesend – schickt keinen Wunsch ab, läuft also auch auf Staging.
 
 const VIEWS = [

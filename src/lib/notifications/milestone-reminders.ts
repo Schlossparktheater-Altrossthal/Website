@@ -7,7 +7,7 @@ import { notify } from "./notify";
 import { NOTIFICATION_TYPES } from "./types";
 
 /**
- * Fristerinnerungen des Produktionsplans (docs/Plan/projektplanung-plan.md, „Benachrichtigungen“):
+ * Fristerinnerungen des Produktionsplans (docs/seiten/produktionen.md):
  * Gewerk-Leitung 7 und 2 Tage vorher und bei Überfälligkeit, Planverantwortliche bei kritischem
  * Verzug. Läuft im vorhandenen Erinnerungs-Cron mit; jede Stufe geht je Meilenstein nur einmal raus.
  */

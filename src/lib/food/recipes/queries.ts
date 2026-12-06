@@ -8,7 +8,7 @@ import type { TaxonIndex } from "@/lib/food/taxonomy/taxon-index";
 import { getUserDisplayName } from "@/lib/names";
 import { prisma } from "@/lib/prisma";
 
-/** Lese-Abfragen für die Rezeptseiten (docs/Plan/ernaehrung-rezepte-ui-plan.md, Phase 4). */
+/** Lese-Abfragen für die Rezeptseiten (docs/seiten/verpflegung.md). */
 
 export type DietKey = keyof RecipeComputed["diets"];
 

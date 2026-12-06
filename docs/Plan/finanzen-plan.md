@@ -3,7 +3,7 @@
 Stand: 2026-10-26. Entscheidungen E1–E7 getroffen, Mockup abgenommen, Phase 1–6 umgesetzt, offen Phase 7–8. Ersetzt die im Mai 2026 entfernte Finanzverwaltung
 (`8bf1c77c`) – Konzept und UI damals unbrauchbar, deshalb Neuentwurf statt Wiederherstellung.
 Bündelt [`docs/Plan/einkauf-belege-plan.md`](einkauf-belege-plan.md) (Phase 1 + 3 + 4),
-[`docs/Plan/gewerke-plan.md`](gewerke-plan.md) Phase 12 (Budget) und die Spenden aus
+Gewerke-Plan (Git-Historie) Phase 12 (Budget) und die Spenden aus
 [`docs/Plan/produktionsphasen-vorstellungen-plan.md`](produktionsphasen-vorstellungen-plan.md).
 
 ## Ziel
@@ -114,7 +114,7 @@ Mockup: `docs/Plan/mockups/finanzen-mockup.html` (2026-10-23). Vor UI-Umsetzung 
 
 ## Hinweise für Phase 5 (Einnahmen)
 
-- Kartenverkauf liegt in `src/lib/karten/` (Plan `docs/Plan/kartenbuchung-plan.md`). Abendkasse und
+- Kartenverkauf liegt in `src/lib/karten/` (Plan in der Git-Historie). Abendkasse und
   Kassieren laufen über `applyDoorMutations` in `src/lib/karten/checkin.ts` (Aktionen `sale` und
   `pay`, offline gepuffert); Reservierungen haben `paymentStatus` (`ReservationPaymentStatus`),
   Preise in `TicketCategory.priceCents`. Vorstellungen sind `CalendarEvent` (+ `PerformanceTicketing`).

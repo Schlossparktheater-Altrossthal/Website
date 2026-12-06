@@ -12,7 +12,7 @@ import { formatSceneLabel } from "@/lib/produktionen/scenes";
 import { dayKeyOf, formatTime } from "@/lib/regie/data-format";
 
 /**
- * Lese-Daten des Regie-Dashboards (docs/Plan/regie-plan.md, Phase 3+4). Bewusst ohne
+ * Lese-Daten des Regie-Dashboards (docs/regie-zugang.md). Bewusst ohne
  * Körpermaße und Kontaktdaten. Sperrgründe sieht die Regie seit 2026-11-07 (Wunsch der Regie:
  * „wer kann“ ist ohne Grund nicht planbar).
  */
@@ -518,7 +518,7 @@ export async function loadDirectionCountdownData(showId: string) {
 }
 
 // ---------------------------------------------------------------------------
-// Empfänger für Wünsche (docs/Plan/wuensche-plan.md)
+// Empfänger für Wünsche (docs/seiten/dashboard.md)
 
 export type WishRecipientOptions = {
   departments: { id: string; label: string }[];

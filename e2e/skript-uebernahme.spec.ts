@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { authFile } from "./env";
 import { clickUntil } from "./helpers";
 
-// Skript ↔ Stück (docs/Plan/skript-uebernahme-plan.md): Reiter „Rollen“ und Übernahme-Assistent
+// Skript ↔ Stück (docs/seiten/produktionen.md): Reiter „Rollen“ und Übernahme-Assistent
 // öffnen, Dialoge ansehen – nichts speichern, damit im Stück nichts zurückbleibt. Schreibende
 // Wege decken die DB-Tests unter src/lib/skript/__tests__/*.db.manual.ts ab.
 

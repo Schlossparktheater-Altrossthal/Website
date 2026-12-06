@@ -187,7 +187,7 @@ export function resolveAnnotations(
       if (annotation.partIndex !== null) {
         if (located) anchor = located;
         // Alles an einer Textstelle wandert still mit, solange die Wörter selbst noch da sind
-        // (docs/Plan/skript-notizen-plan.md, Schritt 5).
+        // (docs/seiten/produktionen.md).
         state = located ? "ok" : "changed";
       } else {
         state =
@@ -404,7 +404,7 @@ export const sketchInputSchema = z.object({
 export type SketchInput = z.input<typeof sketchInputSchema>;
 
 /**
- * Notizzettel speichern (docs/Plan/skript-notizen-plan.md, Schritt 6): feste Zeichenfläche,
+ * Notizzettel speichern (docs/seiten/produktionen.md): feste Zeichenfläche,
  * an einer Stelle im Text verankert. Leerer Zettel = löschen. Gibt den Zettel so zurück, wie der
  * Leser ihn zeigt (oder null, wenn er gelöscht wurde).
  */

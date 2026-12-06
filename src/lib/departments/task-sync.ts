@@ -6,7 +6,7 @@ import { notifyWishTargetChanges, syncWishesFromTasks } from "@/lib/regie/wishes
 /**
  * Abgleich zwischen Gewerk-Karten und dem, wofür sie stehen: Protokoll-Aufgaben mit dem Gewerk
  * als Zuständigkeit (`EventNoteAssignee.departmentTaskId`) und Wünsche der Regie an das Gewerk
- * (`DirectionWishTarget.departmentTaskId`, docs/Plan/wuensche-plan.md).
+ * (`DirectionWishTarget.departmentTaskId`, docs/seiten/dashboard.md).
  */
 
 export type TaskSyncResult = Awaited<ReturnType<typeof syncWishesFromTasks>>;

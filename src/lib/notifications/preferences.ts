@@ -144,7 +144,7 @@ export function resolveReminderLead(stored: string | null | undefined): EventRem
 }
 
 /**
- * E-Mail je Bereich für normale Hinweise (docs/Plan/email-plan.md). Dringendes und Aufgaben
+ * E-Mail je Bereich für normale Hinweise. Dringendes und Aufgaben
  * kommen unabhängig davon sofort; ohne Eintrag gilt die Zusammenfassung.
  */
 export const EMAIL_MODES = ["instant", "digest", "off"] as const;

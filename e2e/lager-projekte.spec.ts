@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { authFile } from "./env";
 import { clickUntil } from "./helpers";
 
-// Lager-Projekte (docs/Plan/lager-typen-projekte-plan.md, Phase 6): zwei Projekte im selben
+// Lager-Projekte (docs/seiten/lager.md): zwei Projekte im selben
 // Zeitraum teilen sich einen Artikeltyp mit zwei Exemplaren – das zweite meldet „fehlt“.
 // Alle Daten tragen das Präfix „E2E“ und werden am Ende entfernt.
 

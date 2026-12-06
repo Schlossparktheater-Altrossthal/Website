@@ -86,7 +86,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
 /**
  * Auswahl von Bereich und Kategorie in einem: Die Kategorie bestimmt den Bereich. Suche über
  * den ganzen Pfad, Durchklicken der Ebenen, zuletzt verwendet, Vorschlag aus dem Typnamen und –
- * mit Katalog-Recht – neue Kategorie direkt aus der Suche (docs/Plan/lager-kategorien-plan.md).
+ * mit Katalog-Recht – neue Kategorie direkt aus der Suche (docs/seiten/lager.md).
  */
 export function CategoryPicker({
   areas,

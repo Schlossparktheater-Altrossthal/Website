@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 
 /**
- * Zwei Rollen eines Stücks zusammenführen (docs/Plan/skript-uebernahme-plan.md, Phase 6): Rolle
+ * Zwei Rollen eines Stücks zusammenführen (docs/seiten/produktionen.md): Rolle
  * `sourceId` geht in `targetId` auf. Besetzung, Auftritte, Requisiten, Anforderungen,
  * Regie-Wünsche, Aufgaben und Skript-Verknüpfungen wandern mit; Doppeltes wird zusammengefasst.
  * Danach wird die leere Rolle gelöscht.

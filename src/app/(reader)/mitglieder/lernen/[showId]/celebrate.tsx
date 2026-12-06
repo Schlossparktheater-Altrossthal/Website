@@ -7,7 +7,7 @@ import { CheckIcon, TrophyIcon } from "@/components/ui/action-icons";
 import type { LearnRating } from "@/lib/skript/learn/schedule";
 import { cn } from "@/lib/utils";
 
-/** Belohnungen im Lernmodus (docs/Plan/lernmodus-plan.md, Runde 2): kurz, sparsam, abschaltbar. */
+/** Belohnungen im Lernmodus (docs/seiten/produktionen.md): kurz, sparsam, abschaltbar. */
 
 /** Kurzes Vibrieren (Android); iOS ignoriert es. */
 export function buzz(pattern: number | number[]) {

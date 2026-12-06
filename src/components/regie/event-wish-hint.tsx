@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { PLANNER_WISHES_PATH, listWishesForEvent } from "@/lib/regie/wishes";
 
-/** Termin-Editor: offene Regie-Wünsche, die zu diesem Tag passen (docs/Plan/regie-plan.md). */
+/** Termin-Editor: offene Regie-Wünsche, die zu diesem Tag passen (docs/regie-zugang.md). */
 export async function EventWishHint({
   showId,
   eventId,

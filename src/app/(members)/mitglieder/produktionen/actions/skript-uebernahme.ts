@@ -18,7 +18,7 @@ import {
   applySceneTakeover,
 } from "@/lib/skript/takeover";
 
-/** Übernahme-Assistent „Ins Stück übernehmen“ (docs/Plan/skript-uebernahme-plan.md, Phase 7). */
+/** Übernahme-Assistent „Ins Stück übernehmen“ (docs/seiten/produktionen.md). */
 
 const id = z.string().min(1).max(64);
 

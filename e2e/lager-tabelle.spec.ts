@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { authFile } from "./env";
 import { clickUntil } from "./helpers";
 
-// Lager-Tabellen-Workflow (docs/Plan/lager-tabelle-plan.md): Sammelerfassung per Tastatur und
+// Lager-Tabellen-Workflow (docs/seiten/lager.md): Sammelerfassung per Tastatur und
 // Einfügen, Bestand als Tabelle mit Mehrfachauswahl. Alle Daten tragen das Präfix „E2E“ und
 // werden am Ende ausgemustert.
 

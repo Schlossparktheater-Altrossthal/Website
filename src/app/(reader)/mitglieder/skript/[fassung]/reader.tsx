@@ -704,7 +704,7 @@ export function ScriptReader({
   const refs = React.useRef<(HTMLDivElement | null)[]>([]);
   const articleRef = React.useRef<HTMLElement>(null);
 
-  // Markierungen und Notizen (Phase 8; sofort sichtbar: docs/Plan/skript-notizen-plan.md)
+  // Markierungen und Notizen (Phase 8; sofort sichtbar: docs/seiten/produktionen.md)
   const store = useAnnotations(version.id, initialAnnotations);
   const annotations = store.list;
   const [selection, clearSelection] = useTextSelection(articleRef, blocks);

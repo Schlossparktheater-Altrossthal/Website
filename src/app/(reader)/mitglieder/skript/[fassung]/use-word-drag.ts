@@ -3,7 +3,7 @@
 import * as React from "react";
 
 /**
- * Notizmodus: Wörter durch Ziehen auswählen (docs/Plan/skript-notizen-plan.md, Schritt 2).
+ * Notizmodus: Wörter durch Ziehen auswählen (docs/seiten/produktionen.md).
  * Maus und Stift ziehen sofort; der Finger hält kurz und zieht dann – wie bei der gewohnten
  * Textmarkierung, ohne dass normales Wischen das Scrollen verliert.
  */

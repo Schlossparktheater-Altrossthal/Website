@@ -1,7 +1,7 @@
 import { isPartHeading } from "./casting";
 
 /**
- * Übernahme-Assistent, reine Logik (docs/Plan/skript-uebernahme-plan.md, Phase 7): Was aus der
+ * Übernahme-Assistent, reine Logik (docs/seiten/produktionen.md): Was aus der
  * Fassung ins Stück soll – Szenen, Rollen, Auftritte. Schreibt nichts, schlägt nur vor.
  */
 

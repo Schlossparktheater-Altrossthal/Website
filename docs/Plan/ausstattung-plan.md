@@ -1,6 +1,6 @@
 # Plan: Ausstattung – Requisiten, Kostüm, Bühnenbild
 
-Stand: 2026-10-09. Phase 1–6 umgesetzt (lokal mit Demo-Daten geprüft), offen Phase 7 (E2E, Staging-Abnahme, Release). Ersetzt Phase 11 aus `docs/Plan/gewerke-plan.md`
+Stand: 2026-10-09. Phase 1–6 umgesetzt (lokal mit Demo-Daten geprüft), offen Phase 7 (E2E, Staging-Abnahme, Release). Ersetzt Phase 11 des Gewerke-Plans (Git-Historie)
 (Szenenbedarf) und nimmt die Objektkosten aus Phase 12 mit.
 
 ## Ziel
@@ -18,7 +18,7 @@ Stand: 2026-10-09. Phase 1–6 umgesetzt (lokal mit Demo-Daten geprüft), offen 
 | --- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | 1   | Ausstattung = `SceneBreakdownItem`: ein Titel (einzeilig, 160 Zeichen), eine Szene, ein Gewerk, Status   | `schema.prisma`, `stueck/panels.tsx:615` |
 | 2   | `description` existiert in der DB, hat aber kein Eingabefeld; `note` (300) ebenfalls nicht               | `actions/roles-scenes.ts:402`            |
-| 3   | Ein Objekt in mehreren Szenen wird mehrfach geführt; Kostüm über zehn Szenen = zehn Einträge             | Befund 16 in `gewerke-plan.md`           |
+| 3   | Ein Objekt in mehreren Szenen wird mehrfach geführt; Kostüm über zehn Szenen = zehn Einträge             | Befund 16 des Gewerke-Plans              |
 | 4   | Status ändert jeder mit Stück-Zugriff in der Szene; das Gewerk bekommt weder Karte noch Benachrichtigung | `stueck/panels.tsx`                      |
 | 5   | Gewerke sehen Ausstattung nur lesend auf der Rollenseite                                                 | `meine-gewerke/rolle/[id]`               |
 | 6   | Keine Verbindung zu Lager, Fotos, Kosten, Board                                                          | –                                        |
@@ -77,7 +77,7 @@ FinanceEntry             + objectId?                                // Ausgaben 
 
 - `PRIVATE.PRODUCTION.REQUIREMENT.CREATE`: Bedarf anfordern. Standard: **Regie und Produktionsplanung**
   (Inhaber von `PRIVATE.PRODUCTION.PLAN`). Weitere Personen lassen sich pro Produktion freischalten.
-  (Weicht ab von E8 in `gewerke-plan.md`: dort „alle in der Produktion“.)
+  (Weicht ab von E8 des Gewerke-Plans: dort „alle in der Produktion“.)
 - Gewerk-Leitung/Vertretung/Mitglieder: Eingang entscheiden, Objekte pflegen.
 - Lesen: alle mit Zugriff aufs Stück (Szene, Rollenseite). Schauspielende sehen auf ihrer Rollenseite
   ihre Requisiten und Kostüme (ohne Kosten).
@@ -140,7 +140,7 @@ Vor dem Entwurf: Staging-Screenshots von Stück-Seite, Gewerk-Portal, Board, Lag
 
 - A1: Kostüme sind **zusammenstellbar** aus Teilen; ein Teil kann in mehreren Kostümen vorkommen.
 - A2: Keine eigene Kaschur. Bühnenbild/Requisitenbau baut und verwaltet → **eine Karte je Objekt**,
-  keine Zweitkarten (ändert Schritt 3 im Ablauf von `gewerke-plan.md`).
+  keine Zweitkarten (ändert Schritt 3 im Ablauf des Gewerke-Plans).
 - A3: Anfordern standardmäßig nur **Regie und Planung**, weitere per Freischaltung (ändert E8).
 - A4: Status ändert nur das zuständige Gewerk.
 

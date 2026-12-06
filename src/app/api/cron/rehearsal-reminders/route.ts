@@ -33,7 +33,7 @@ async function handle(request: Request) {
 
   try {
     const summary = await dispatchEventReminders();
-    // Fristen des Produktionsplans laufen im selben Cron mit (docs/Plan/projektplanung-plan.md).
+    // Fristen des Produktionsplans laufen im selben Cron mit (docs/seiten/produktionen.md).
     const deadlines = await dispatchMilestoneReminders();
     if (deadlines.sent > 0 || deadlines.failed > 0) {
       logger.info("Frist-Erinnerungen versendet", deadlines);
@@ -54,7 +54,7 @@ async function handle(request: Request) {
     } catch (error) {
       console.error("[cron:termine-reminders] Kartenbuchung fehlgeschlagen", error);
     }
-    // Mail-Outbox: fällige Wiederholungen, alte Inhalte leeren (docs/Plan/email-plan.md).
+    // Mail-Outbox: fällige Wiederholungen, alte Inhalte leeren.
     try {
       const mails = await processMailOutbox();
       if (mails.sent > 0 || mails.failed > 0) logger.info("Mail-Outbox abgearbeitet", mails);

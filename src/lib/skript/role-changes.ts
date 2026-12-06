@@ -1,5 +1,5 @@
 /**
- * „Autor ändert Rollen“ (docs/Plan/skript-uebernahme-plan.md, Phase 5): Erkennt über die
+ * „Autor ändert Rollen“ (docs/seiten/produktionen.md): Erkennt über die
  * zugeordneten Absätze der Vorfassung, ob ein neuer Sprechername eine alte Rolle umbenennt,
  * mehrere zusammenlegt oder aus einer aufgeteilten Rolle stammt. Reine Logik, nur Vorschläge.
  */

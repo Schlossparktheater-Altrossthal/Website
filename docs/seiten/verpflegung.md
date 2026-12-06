@@ -5,7 +5,7 @@
 Gemeinsame Rezeptsammlung mit automatisch berechneten Allergenen, Ernährungsformen und
 Nährwerten sowie die Pflege von Allergie-Angaben, die das System nicht sicher erkennt.
 Grundlage: `docs/Plan/lebensmittel-standard-plan.md`, `docs/Plan/rezepte-plan.md`,
-`docs/Plan/ernaehrung-rezepte-ui-plan.md`.
+`docs/seiten/verpflegung.md`.
 
 ## Routen
 

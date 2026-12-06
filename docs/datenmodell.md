@@ -16,7 +16,7 @@ Die Feld-Referenz ab Abschnitt „Modelle im Detail“ wird aus dem Schema gener
 
 ## Überblick
 
-```mermaid
+`mermaid
 flowchart LR
     User((User)) --- PM[ProductionMembership] --- Show((Show))
     User --- Auth[Account / Session / Rollen]
@@ -30,7 +30,7 @@ flowchart LR
     Dept((Department)) --- Stueck
     Dept --- DeptX[Tasks, Events, Docs, Permissions]
     User --- Dept
-```
+`
 
 - **`User`** ist die zentrale Person: Login, globale Rollen und persönliche Daten.
 - **`Show`** ist die zentrale Klammer für alles, was eine Produktion betrifft.
@@ -44,34 +44,34 @@ Legende: `||--o{` 1:n, `|o--o{` optionales 1:n (FK nullable), `||--o|` 1:0..1. �
 
 ### Kern: User, Produktion, Mitgliedschaft, Onboarding
 
-```mermaid
+`mermaid
 erDiagram
-    User ||--o{ ProductionMembership : "ist Mitglied in"
-    Show ||--o{ ProductionMembership : "hat Mitglieder"
-    User ||--o{ UserRole : "globale Rollen"
-    User ||--o{ UserAppRole : ""
-    AppRole ||--o{ UserAppRole : ""
-    AppRole ||--o{ AppRolePermission : ""
-    Permission ||--o{ AppRolePermission : ""
-    Permission ||--o{ DepartmentPermission : ""
-    User ||--o{ MemberInvite : "erstellt"
-    User |o--o{ MemberInvite : "persönlich für"
-    Show ||--o{ MemberInvite : "lädt ein zu"
-    MemberInvite ||--o{ MemberInviteRedemption : "eingelöst als"
-    User |o--o{ MemberInviteRedemption : ""
-    User ||--o| MemberOnboardingProfile : "Profil"
-    Show |o--o{ MemberOnboardingProfile : ""
-    MemberInvite |o--o{ MemberOnboardingProfile : ""
-    MemberInviteRedemption |o--o| MemberOnboardingProfile : ""
-    User ||--o{ ProductionOnboarding : ""
-    Show ||--o{ ProductionOnboarding : ""
-    MemberInvite |o--o{ ProductionOnboarding : ""
-    MemberInviteRedemption |o--o| ProductionOnboarding : ""
-    User ||--o{ PhotoConsent : "erteilt"
-    Show ||--o{ PhotoConsent : ""
-    User |o--o{ PhotoConsent : "genehmigt"
-    User ||--o{ Account : "OAuth (Authentik)"
-    User ||--o{ Session : ""
+User ||--o{ ProductionMembership : "ist Mitglied in"
+Show ||--o{ ProductionMembership : "hat Mitglieder"
+User ||--o{ UserRole : "globale Rollen"
+User ||--o{ UserAppRole : ""
+AppRole ||--o{ UserAppRole : ""
+AppRole ||--o{ AppRolePermission : ""
+Permission ||--o{ AppRolePermission : ""
+Permission ||--o{ DepartmentPermission : ""
+User ||--o{ MemberInvite : "erstellt"
+User |o--o{ MemberInvite : "persönlich für"
+Show ||--o{ MemberInvite : "lädt ein zu"
+MemberInvite ||--o{ MemberInviteRedemption : "eingelöst als"
+User |o--o{ MemberInviteRedemption : ""
+User ||--o| MemberOnboardingProfile : "Profil"
+Show |o--o{ MemberOnboardingProfile : ""
+MemberInvite |o--o{ MemberOnboardingProfile : ""
+MemberInviteRedemption |o--o| MemberOnboardingProfile : ""
+User ||--o{ ProductionOnboarding : ""
+Show ||--o{ ProductionOnboarding : ""
+MemberInvite |o--o{ ProductionOnboarding : ""
+MemberInviteRedemption |o--o| ProductionOnboarding : ""
+User ||--o{ PhotoConsent : "erteilt"
+Show ||--o{ PhotoConsent : ""
+User |o--o{ PhotoConsent : "genehmigt"
+User ||--o{ Account : "OAuth (Authentik)"
+User ||--o{ Session : ""
 
     User {
         string id PK
@@ -99,30 +99,31 @@ erDiagram
     ProductionOnboarding {
         OnboardingFocus focus "acting|tech|both"
     }
-```
+
+`
 
 ### Stück und Gewerke
 
-```mermaid
+`mermaid
 erDiagram
-    Show ||--o{ Character : "hat Figuren"
-    Show ||--o{ Scene : "hat Szenen"
-    Character ||--o{ CharacterCasting : ""
-    User ||--o{ CharacterCasting : "spielt"
-    Scene ||--o{ SceneCharacter : ""
-    Character ||--o{ SceneCharacter : "tritt auf in"
-    Scene ||--o{ SceneBreakdownItem : ""
-    Department ||--o{ SceneBreakdownItem : ""
-    User |o--o{ SceneBreakdownItem : "zuständig"
-    Department ||--o{ DepartmentMembership : ""
-    User ||--o{ DepartmentMembership : ""
-    Department ||--o{ DepartmentTask : ""
-    User ||--o{ DepartmentTask : "erstellt"
-    DepartmentTask ||--o{ DepartmentTaskAssignment : ""
-    User ||--o{ DepartmentTaskAssignment : ""
-    Department ||--o{ DepartmentDocument : ""
-    User |o--o{ DepartmentDocument : "hochgeladen"
-    Department ||--o{ DepartmentPermission : ""
+Show ||--o{ Character : "hat Figuren"
+Show ||--o{ Scene : "hat Szenen"
+Character ||--o{ CharacterCasting : ""
+User ||--o{ CharacterCasting : "spielt"
+Scene ||--o{ SceneCharacter : ""
+Character ||--o{ SceneCharacter : "tritt auf in"
+Scene ||--o{ SceneBreakdownItem : ""
+Department ||--o{ SceneBreakdownItem : ""
+User |o--o{ SceneBreakdownItem : "zuständig"
+Department ||--o{ DepartmentMembership : ""
+User ||--o{ DepartmentMembership : ""
+Department ||--o{ DepartmentTask : ""
+User ||--o{ DepartmentTask : "erstellt"
+DepartmentTask ||--o{ DepartmentTaskAssignment : ""
+User ||--o{ DepartmentTaskAssignment : ""
+Department ||--o{ DepartmentDocument : ""
+User |o--o{ DepartmentDocument : "hochgeladen"
+Department ||--o{ DepartmentPermission : ""
 
     CharacterCasting {
         CharacterCastingType type "primary|alternate|cover|cameo"
@@ -133,33 +134,34 @@ erDiagram
     DepartmentMembership {
         DepartmentMembershipRole role "lead|deputy|member|guest"
     }
-```
+
+`
 
 ### Termine, Proben, Anwesenheit, Verfügbarkeit
 
-```mermaid
+`mermaid
 erDiagram
-    Show |o--o{ CalendarEvent : ""
-    Department |o--o{ CalendarEvent : "Gewerk-Termin"
-    CalendarEvent ||--o{ EventParticipant : ""
-    User ||--o{ EventParticipant : "eingeladen / Zu-/Absage"
-    CalendarEvent ||--o{ EventResponseLog : ""
-    User ||--o{ EventResponseLog : "betroffen / geändert von"
-    CalendarEvent |o--o{ Notification : ""
-    Notification ||--o{ NotificationRecipient : ""
-    User ||--o{ NotificationRecipient : ""
-    User ||--o| CalendarFeed : "Kalender-Abo"
-    Show ||--o{ FinalRehearsalDuty : ""
-    User |o--o{ FinalRehearsalDuty : "Dienst / erstellt"
-    Show ||--o{ ShowMilestone : "Produktionsplan"
-    Department |o--o{ ShowMilestone : "verantwortlich"
-    ShowMilestone |o--o{ ShowMilestone : "Anker"
-    ShowMilestone ||--o{ MilestoneDependency : "von / nach"
-    ShowMilestone |o--o| CalendarEvent : "gespiegelter Termin"
-    User ||--o{ AvailabilityDay : ""
-    User ||--o{ AvailabilityTemplate : ""
-    User ||--o{ BlockedDay : "Sperrliste"
-    User ||--o{ Availability : "Legacy"
+Show |o--o{ CalendarEvent : ""
+Department |o--o{ CalendarEvent : "Gewerk-Termin"
+CalendarEvent ||--o{ EventParticipant : ""
+User ||--o{ EventParticipant : "eingeladen / Zu-/Absage"
+CalendarEvent ||--o{ EventResponseLog : ""
+User ||--o{ EventResponseLog : "betroffen / geändert von"
+CalendarEvent |o--o{ Notification : ""
+Notification ||--o{ NotificationRecipient : ""
+User ||--o{ NotificationRecipient : ""
+User ||--o| CalendarFeed : "Kalender-Abo"
+Show ||--o{ FinalRehearsalDuty : ""
+User |o--o{ FinalRehearsalDuty : "Dienst / erstellt"
+Show ||--o{ ShowMilestone : "Produktionsplan"
+Department |o--o{ ShowMilestone : "verantwortlich"
+ShowMilestone |o--o{ ShowMilestone : "Anker"
+ShowMilestone ||--o{ MilestoneDependency : "von / nach"
+ShowMilestone |o--o| CalendarEvent : "gespiegelter Termin"
+User ||--o{ AvailabilityDay : ""
+User ||--o{ AvailabilityTemplate : ""
+User ||--o{ BlockedDay : "Sperrliste"
+User ||--o{ Availability : "Legacy"
 
     CalendarEvent {
         CalendarEventKind kind "REHEARSAL|PERFORMANCE|MEETING|WORK_DAY|SOCIAL|OTHER"
@@ -183,13 +185,14 @@ erDiagram
     MilestoneDependency {
         int lagDays "UK fromId+toId"
     }
-```
 
-Fristen im Produktionsplan rechnet `src/lib/planning/schedule.ts` (Anker + Offset, Puffer, Verzug, Zyklenprüfung); Konzept in `docs/Plan/projektplanung-plan.md`.
+`
+
+Fristen im Produktionsplan rechnet `src/lib/planning/schedule.ts` (Anker + Offset, Puffer, Verzug, Zyklenprüfung); Konzept in `docs/seiten/produktionen.md`.
 
 ### Finanzen und persönliche Daten
 
-```mermaid
+`mermaid
 erDiagram
     Show ||--o{ FinanceBudget : ""
     Show ||--o{ FinanceEntry : ""
@@ -206,11 +209,11 @@ erDiagram
     Interest ||--o{ UserInterest : ""
     User |o--o{ Interest : "angelegt"
     User ||--o{ MemberRolePreference : "acting/crew"
-```
+`
 
 ### Dateien, Issues, Website, Tickets, Sync
 
-```mermaid
+`mermaid
 erDiagram
     FileLibraryFolder |o--o{ FileLibraryFolder : "parent/children"
     FileLibraryFolder ||--o{ FileLibraryItem : ""
@@ -228,7 +231,7 @@ erDiagram
     SyncMutation |o--o{ SyncEvent : ""
     AnalyticsSession |o--o{ AnalyticsPageView : ""
     AnalyticsSession |o--o{ AnalyticsTrafficAttribution : ""
-```
+`
 
 ## Rollen- und Rechtemodell
 
@@ -250,7 +253,7 @@ Mögliche Werte von `Role`: `member`, `cast`, `tech`, `board`, `finance`, `owner
 - **Onboarding gibt es doppelt:** `MemberOnboardingProfile` gibt es genau einmal pro User (`userId` unique), der Bezug zur Show ist optional. Das ist der ältere, globale Weg. `ProductionOnboarding` ist eindeutig pro (User, Show) und damit der produktionsbezogene Weg.
 - **Einladungen:** Ein `MemberInvite` ist immer an eine Show gebunden und kann persönlich (`personalFor`) oder offen sein. Jede Einlösung erzeugt eine `MemberInviteRedemption`, die mit maximal einem Onboarding-Datensatz verknüpft ist.
 - **Verfügbarkeit:** `Availability` ist Legacy (Zeitfenster mit Status). Neu sind `AvailabilityDay` (Einträge pro Tag) und `AvailabilityTemplate` (wiederkehrend). `BlockedDay` ist die Sperrliste.
-- **Termine:** Proben sind `CalendarEvent` mit `kind = REHEARSAL` (seit 2026-09-26, vorher eigene Tabelle `Rehearsal`). `EventParticipant` vereint Einladung (`invited`) und Zu-/Absage (`response`); bei Terminen für ganze Gruppen (Gewerk, Produktion) gibt es Zeilen nur für Rückmeldungen. Plan: `docs/Plan/terminplanung-plan.md`.
+- **Termine:** Proben sind `CalendarEvent` mit `kind = REHEARSAL` (seit 2026-09-26, vorher eigene Tabelle `Rehearsal`). `EventParticipant` vereint Einladung (`invited`) und Zu-/Absage (`response`); bei Terminen für ganze Gruppen (Gewerk, Produktion) gibt es Zeilen nur für Rückmeldungen. Plan: `docs/seiten/proben.md`.
 - **Aufgaben:** `Task` sind globale Legacy-Aufgaben. `DepartmentTask` sind Aufgaben eines Gewerks mit mehreren Zuständigen.
 - **Show-Bezug:** Nur optional bei `CalendarEvent` und `MemberOnboardingProfile`. Pflicht bei Character, Scene, Finance*, PhotoConsent, ProductionMembership, ProductionOnboarding, MemberInvite und FinalRehearsalDuty.
 - **Mehrfachrelationen zu User** werden über benannte `@relation` unterschieden:
@@ -271,10 +274,12 @@ Mögliche Werte von `Role`: `member`, `cast`, `tech`, `board`, `finance`, `owner
 
 Die Abschnitte „Modelle im Detail“ und „Enums“ werden mit `scripts/gen-datamodel-doc.py` aus `prisma/schema.prisma` erzeugt:
 
-```bash
+`bash
 python3 scripts/gen-datamodel-doc.py > /tmp/ref.md
+
 # Inhalt ab "## Modelle im Detail" in docs/datenmodell.md ersetzen
-```
+
+`
 
 Übersicht, Diagramme und Erläuterungen oben werden von Hand gepflegt. Neue Relationen müssen dort ergänzt werden.
 
@@ -499,40 +504,40 @@ python3 scripts/gen-datamodel-doc.py > /tmp/ref.md
 
 ### `Show`
 
-| Feld                      | Typ                           | Attribute / Beschreibung                                             |
-| ------------------------- | ----------------------------- | -------------------------------------------------------------------- |
-| `id`                      | `String`                      | @id @default(cuid())                                                 |
-| `inventoryCheckouts`      | → `InventoryCheckout[]`       |                                                                      |
-| `inventoryProjects`       | → `InventoryProject[]`        |                                                                      |
-| `year`                    | `Int`                         |                                                                      |
-| `title`                   | `String?`                     |                                                                      |
-| `synopsis`                | `String?`                     |                                                                      |
-| `dates`                   | `Json`                        |                                                                      |
-| `posterUrl`               | `String?`                     |                                                                      |
-| `revealedAt`              | `DateTime?`                   |                                                                      |
-| `finalRehearsalWeekStart` | `DateTime?`                   |                                                                      |
-| `finalRehearsalWeekEnd`   | `DateTime?`                   |                                                                      |
-| `premiereAt`              | `DateTime?`                   | T−0-Anker der Produktionsplanung (docs/Plan/projektplanung-plan.md). |
-| `meta`                    | `Json?`                       |                                                                      |
-| `status`                  | `ProductionStatus` (enum)     | @default(planning)                                                   |
-| `statusChangedAt`         | `DateTime?`                   |                                                                      |
-| `archivedAt`              | `DateTime?`                   |                                                                      |
-| `finance`                 | → `FinanceEntry[]`            |                                                                      |
-| `budgets`                 | → `FinanceBudget[]`           |                                                                      |
-| `characters`              | → `Character[]`               |                                                                      |
-| `scenes`                  | → `Scene[]`                   |                                                                      |
-| `acts`                    | → `ShowAct[]`                 |                                                                      |
-| `finalRehearsalDuties`    | → `FinalRehearsalDuty[]`      |                                                                      |
-| `memberships`             | → `ProductionMembership[]`    |                                                                      |
-| `photoConsents`           | → `PhotoConsent[]`            |                                                                      |
-| `photoConsentPurposes`    | → `PhotoConsentPurpose[]`     |                                                                      |
-| `productionOnboardings`   | → `ProductionOnboarding[]`    |                                                                      |
-| `calendarEvents`          | → `CalendarEvent[]`           |                                                                      |
-| `memberRolePreferences`   | → `MemberRolePreference[]`    |                                                                      |
-| `departments`             | → `Department[]`              |                                                                      |
-| `onboardingProfiles`      | → `MemberOnboardingProfile[]` |                                                                      |
-| `invites`                 | → `MemberInvite[]`            |                                                                      |
-| `milestones`              | → `ShowMilestone[]`           |                                                                      |
+| Feld                      | Typ                           | Attribute / Beschreibung                                        |
+| ------------------------- | ----------------------------- | --------------------------------------------------------------- |
+| `id`                      | `String`                      | @id @default(cuid())                                            |
+| `inventoryCheckouts`      | → `InventoryCheckout[]`       |                                                                 |
+| `inventoryProjects`       | → `InventoryProject[]`        |                                                                 |
+| `year`                    | `Int`                         |                                                                 |
+| `title`                   | `String?`                     |                                                                 |
+| `synopsis`                | `String?`                     |                                                                 |
+| `dates`                   | `Json`                        |                                                                 |
+| `posterUrl`               | `String?`                     |                                                                 |
+| `revealedAt`              | `DateTime?`                   |                                                                 |
+| `finalRehearsalWeekStart` | `DateTime?`                   |                                                                 |
+| `finalRehearsalWeekEnd`   | `DateTime?`                   |                                                                 |
+| `premiereAt`              | `DateTime?`                   | T−0-Anker der Produktionsplanung (docs/seiten/produktionen.md). |
+| `meta`                    | `Json?`                       |                                                                 |
+| `status`                  | `ProductionStatus` (enum)     | @default(planning)                                              |
+| `statusChangedAt`         | `DateTime?`                   |                                                                 |
+| `archivedAt`              | `DateTime?`                   |                                                                 |
+| `finance`                 | → `FinanceEntry[]`            |                                                                 |
+| `budgets`                 | → `FinanceBudget[]`           |                                                                 |
+| `characters`              | → `Character[]`               |                                                                 |
+| `scenes`                  | → `Scene[]`                   |                                                                 |
+| `acts`                    | → `ShowAct[]`                 |                                                                 |
+| `finalRehearsalDuties`    | → `FinalRehearsalDuty[]`      |                                                                 |
+| `memberships`             | → `ProductionMembership[]`    |                                                                 |
+| `photoConsents`           | → `PhotoConsent[]`            |                                                                 |
+| `photoConsentPurposes`    | → `PhotoConsentPurpose[]`     |                                                                 |
+| `productionOnboardings`   | → `ProductionOnboarding[]`    |                                                                 |
+| `calendarEvents`          | → `CalendarEvent[]`           |                                                                 |
+| `memberRolePreferences`   | → `MemberRolePreference[]`    |                                                                 |
+| `departments`             | → `Department[]`              |                                                                 |
+| `onboardingProfiles`      | → `MemberOnboardingProfile[]` |                                                                 |
+| `invites`                 | → `MemberInvite[]`            |                                                                 |
+| `milestones`              | → `ShowMilestone[]`           |                                                                 |
 
 ### `ProductionMembership`
 

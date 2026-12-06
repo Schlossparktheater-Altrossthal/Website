@@ -1,6 +1,6 @@
 /**
  * Zufällige, nicht erratbare Kennungen für Lager-URLs und QR-Codes
- * (docs/Plan/lager-typen-projekte-plan.md, F8). 12 Zeichen Base58 ≈ 70 Bit.
+ * (docs/seiten/lager.md). 12 Zeichen Base58 ≈ 70 Bit.
  */
 const ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 export const PUBLIC_ID_LENGTH = 12;

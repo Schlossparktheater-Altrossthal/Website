@@ -28,7 +28,7 @@ function describe(preview: CharacterMergePreview) {
   return parts.length ? parts.join(", ") : "nichts außer dem Namen";
 }
 
-/** Rolle in einer anderen aufgehen lassen (docs/Plan/skript-uebernahme-plan.md, Phase 6). */
+/** Rolle in einer anderen aufgehen lassen (docs/seiten/produktionen.md). */
 export function RoleMergeSection({
   role,
   roles,

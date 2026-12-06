@@ -44,7 +44,7 @@ function useApply() {
   return [pending, apply] as const;
 }
 
-/** Übernahme-Assistent „Ins Stück übernehmen“ (docs/Plan/skript-uebernahme-plan.md, Phase 7). */
+/** Übernahme-Assistent „Ins Stück übernehmen“ (docs/seiten/produktionen.md). */
 export function ScriptTakeover({ data }: { data: TakeoverData }) {
   return (
     <div className="space-y-4">

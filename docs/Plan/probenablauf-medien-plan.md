@@ -1,8 +1,7 @@
 # Probenablauf: Medien, bearbeitbare Notizen, Aufgaben für mehrere, mehr Bausteintypen
 
 Stand: 2026-10-12 · Status: **Entwurf, Entscheidungen 2026-10-12 eingearbeitet, nichts umgesetzt** · baut auf
-[termin-ansicht-probenprotokoll-plan.md](termin-ansicht-probenprotokoll-plan.md) und
-[termineditor-ablauf-plan.md](termineditor-ablauf-plan.md) auf.
+den umgesetzten Plänen zu Terminansicht und Termineditor (Git-Historie) auf.
 
 ## Ausgangslage (Code-Befund)
 

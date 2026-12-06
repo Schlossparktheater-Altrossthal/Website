@@ -57,7 +57,7 @@ type Step = "type" | "details" | "done";
 const CARD = "space-y-4 rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5";
 
 /**
- * Erfassen in drei kurzen Schritten (docs/Plan/lager-typen-projekte-plan.md, Phase 4):
+ * Erfassen in drei kurzen Schritten (docs/seiten/lager.md):
  * 1. Was ist es? – vorhandenen Artikeltyp suchen oder neuen anlegen
  * 2. Wie viele, wo? – Anzahl, Ort, Zustand (Merkmale nur bei neuem Typ)
  * 3. Fertig – Etiketten drucken oder gleich weiter

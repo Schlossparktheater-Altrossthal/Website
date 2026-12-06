@@ -6,7 +6,7 @@ import {
   type Progress,
 } from "./schedule";
 
-/** Auswahl und Reihenfolge der Abschnitte (docs/Plan/lernmodus-plan.md); reine Logik. */
+/** Auswahl und Reihenfolge der Abschnitte (docs/seiten/produktionen.md); reine Logik. */
 
 /** Neue Abschnitte pro Tag, bevor „Mehr lernen“ nötig ist. */
 export const NEW_PER_DAY = 20;

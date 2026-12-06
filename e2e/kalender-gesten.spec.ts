@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { authFile } from "./env";
 import { clickUntil } from "./helpers";
 
-// Kalender-Gesten (docs/Plan/kalender-gesten-plan.md): Wischen wechselt den Monat, Halten + Ziehen
+// Kalender-Gesten (docs/seiten/proben.md): Wischen wechselt den Monat, Halten + Ziehen
 // und Strg/Shift-Klick wählen mehrere Tage in der Sperrliste. Die Tests speichern nichts.
 
 const MONTH = new Intl.DateTimeFormat("de-DE", {

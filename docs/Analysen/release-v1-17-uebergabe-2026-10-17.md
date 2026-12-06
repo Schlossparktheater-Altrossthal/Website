@@ -1,6 +1,6 @@
 # Übergabe: Release v1.17.0 vorbereiten (Stand 2026-10-17)
 
-Zum Weitermachen an anderer Stelle. Plan Regie: `docs/Plan/regie-plan.md`.
+Zum Weitermachen an anderer Stelle. Plan Regie: `docs/regie-zugang.md`.
 
 ## Erledigt heute
 
@@ -44,14 +44,12 @@ Im Repo läuft ein fremder Dev-Server (Demo, :3200) → separater Worktree `/tmp
 (`git worktree add /tmp/mb-ci HEAD --detach`, `pnpm install`, `prisma generate`).
 DB `e2e_ci` im Container `mb-test-pg` (Passwort wie im Dev-Server-Env, nicht wie `.env.local`):
 
-```
-export DATABASE_URL=postgresql://postgres:<pw>@localhost:15432/e2e_ci?schema=public
+`export DATABASE_URL=postgresql://postgres:<pw>@localhost:15432/e2e_ci?schema=public
 pnpm exec prisma migrate deploy && pnpm db:seed   # bei Bedarf DB neu anlegen
 export E2E_BASE_URL=http://localhost:3000 SCAN_E2E_BASE_URL=http://localhost:3000 CI=true \
   SCAN_E2E_START_COMMAND="pnpm exec next dev --turbo" E2E_LOGIN_SECRET= \
   AUTH_SECRET=e2e-ci-only-not-a-real-secret-0123456789
-pnpm exec playwright test e2e/skript.spec.ts --project=chromium --retries=0 --workers=1
-```
+pnpm exec playwright test e2e/skript.spec.ts --project=chromium --retries=0 --workers=1`
 
 `.env.e2e.local` setzt sonst Staging als Basis-URL. Danach Worktree entfernen
 (`git worktree remove /tmp/mb-ci --force`).

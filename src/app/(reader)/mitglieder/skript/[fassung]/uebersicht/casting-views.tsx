@@ -19,7 +19,7 @@ import { sceneShortLabel } from "@/lib/skript/export-options";
 import { formatDuration } from "@/lib/skript/stats";
 import { cn } from "@/lib/utils";
 
-/** Szenenspiegel und Doppelbesetzung (docs/Plan/szenenspiegel-plan.md). */
+/** Szenenspiegel und Doppelbesetzung (docs/seiten/produktionen.md). */
 
 const TIERS: RoleTier[] = ["main", "supporting", "small", "ensemble"];
 

@@ -71,7 +71,7 @@ type View =
 
 const WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 
-/** Lernmodus: Dashboard, Szenenfluss und Abfrage (docs/Plan/lernmodus-plan.md). */
+/** Lernmodus: Dashboard, Szenenfluss und Abfrage (docs/seiten/produktionen.md). */
 export function LearnApp({ data }: { data: LearnPageData }) {
   const { reader } = data;
   const showId = reader.version.showId;

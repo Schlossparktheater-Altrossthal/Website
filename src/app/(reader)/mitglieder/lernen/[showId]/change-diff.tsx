@@ -7,7 +7,7 @@ import { wordDiff } from "@/lib/skript/diff";
 
 /**
  * Was sich an einer Stelle gegenüber dem zuletzt gelernten Wortlaut geändert hat
- * (docs/Plan/lernmodus-plan.md, Runde 2). Verdeckt erst, damit die Abfrage nicht verraten wird;
+ * (docs/seiten/produktionen.md). Verdeckt erst, damit die Abfrage nicht verraten wird;
  * Öffnen deckt die Stelle auf (zählt wie „Alles“).
  */
 export function ChangeDiff({

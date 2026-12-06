@@ -462,7 +462,7 @@ export function AnnotationEditor({
 }
 
 /**
- * Randnotiz direkt unter dem Absatz schreiben oder ändern (docs/Plan/skript-notizen-plan.md,
+ * Randnotiz direkt unter dem Absatz schreiben oder ändern (docs/seiten/produktionen.md,
  * Schritt 4) – ohne Blatt von unten. Enter speichert, Umschalt+Enter macht eine neue Zeile,
  * Esc bricht ab. Diktieren geht über das Mikrofon der Handy-Tastatur.
  */

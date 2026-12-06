@@ -21,7 +21,7 @@ import { DIRECTION_HOME_PATH } from "@/lib/regie/paths";
 import { formatSceneShort } from "@/lib/produktionen/scenes";
 
 /**
- * Wünsche des Regieteams (docs/Plan/regie-plan.md, Phase 5; docs/Plan/wuensche-plan.md).
+ * Wünsche des Regieteams (docs/regie-zugang.md).
  * Ein Wunsch geht an einen oder mehrere Empfänger – Planung, Gewerk, Figur, Person –, jeder mit
  * eigenem Status. `DirectionWish.status` fasst die Empfänger zusammen.
  */

@@ -8,7 +8,7 @@ import {
 } from "./plan";
 import { applyRating, retrievability, type CardState, type LearnRating } from "./schedule";
 
-/** Auswertungen für die Lern-Statistik (docs/Plan/lernmodus-plan.md, Runde 2); reine Logik. */
+/** Auswertungen für die Lern-Statistik (docs/seiten/produktionen.md); reine Logik. */
 
 /** Eine Abfrage, schon auf den Schlüssel der Karte (Rolle|Replik|Abschnitt) abgebildet. */
 export type HistoryEntry = { key: string; at: string; rating: number; mode: string };

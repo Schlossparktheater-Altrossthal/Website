@@ -15,7 +15,7 @@ export type NoteState = { text: string; by: string | null; at: string };
 
 export type ClaimState = { userId: string; name: string; at: string };
 
-/** Stand einer Karte für die Übergabe (docs/Plan/uebergabe-plan.md). */
+/** Stand einer Karte für die Übergabe (docs/seiten/gewerke.md). */
 export type HandoverState = {
   nextStep: NoteState | null;
   caution: NoteState | null;

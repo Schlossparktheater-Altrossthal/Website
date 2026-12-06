@@ -77,12 +77,12 @@ export const INVENTORY_PERMISSION_KEYS = {
   catalog: "PRIVATE.INVENTORY.CATALOG",
 } as const;
 
-/** Regie-Dashboard (docs/Plan/regie-plan.md): lesen + Wünsche an die Planung, pro Produktion. */
+/** Regie-Dashboard (docs/regie-zugang.md): lesen + Wünsche an die Planung, pro Produktion. */
 export const DIRECTION_PERMISSION_KEYS = {
   dashboard: "PRIVATE.PRODUCTION.DIRECTION.DASHBOARD",
 } as const;
 
-/** Verpflegung (docs/Plan/ernaehrung-rezepte-ui-plan.md). Rezepte selbst darf jedes Mitglied. */
+/** Verpflegung (docs/seiten/verpflegung.md). Rezepte selbst darf jedes Mitglied. */
 export const FOOD_PERMISSION_KEYS = {
   taxonomyManage: "PRIVATE.FOOD.TAXONOMY.MANAGE",
 } as const;

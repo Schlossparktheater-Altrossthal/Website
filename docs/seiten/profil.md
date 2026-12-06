@@ -50,7 +50,7 @@ Fotoerlaubnis-Signaturen.
 
 ## Ernährung & Allergien (`?bereich=ernaehrung`)
 
-Drei Karten statt eines Formulars (Plan: `docs/Plan/ernaehrung-allergien-plan.md`, umgesetzt
+Drei Karten statt eines Formulars (umgesetzt
 2026-09-29):
 
 1. **Ernährungsstil** – Stil, Unterform (nur bei vegetarisch: mit Ei und Milch / nur Milch / nur

@@ -67,7 +67,7 @@ function scheduleInput(milestones: PlanMilestone[]) {
 }
 
 /**
- * Tab „Plan“ (docs/Plan/projektplanung-plan.md): Kennzahlen, Zeitleiste ab `md`, mobil Agenda,
+ * Tab „Plan“ (docs/seiten/produktionen.md): Kennzahlen, Zeitleiste ab `md`, mobil Agenda,
  * Details als Panel rechts (ab `lg`) bzw. BottomSheet.
  */
 export function PlanView({

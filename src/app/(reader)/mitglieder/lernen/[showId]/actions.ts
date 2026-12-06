@@ -13,7 +13,7 @@ import {
 } from "@/lib/skript/learn/service";
 import { SCRIPT_READ_PERMISSION } from "@/lib/skript/service";
 
-/** Speichern im Lernmodus (docs/Plan/lernmodus-plan.md); jede Person nur ihren eigenen Stand. */
+/** Speichern im Lernmodus (docs/seiten/produktionen.md); jede Person nur ihren eigenen Stand. */
 async function requireLearner(showId: string) {
   const session = await requireAuth();
   const userId = session.user?.id;

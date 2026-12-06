@@ -27,7 +27,7 @@ import {
 } from "@/lib/skript/role-admin";
 import { SCRIPT_MANAGE_PERMISSION } from "@/lib/skript/service";
 
-/** Reiter „Rollen“ im Skript (docs/Plan/skript-uebernahme-plan.md). */
+/** Reiter „Rollen“ im Skript (docs/seiten/produktionen.md). */
 
 const PATH = "/mitglieder/produktionen/stueck";
 const id = z.string().min(1).max(64);

@@ -1,4 +1,4 @@
-/** Einstieg der Regie-Ansicht (docs/Plan/regie-plan.md). */
+/** Einstieg der Regie-Ansicht (docs/regie-zugang.md). */
 export const DIRECTION_HOME_PATH = "/mitglieder/regie";
 
 /**

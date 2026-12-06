@@ -1,4 +1,4 @@
-// Demo-Lager für lokales Testen und Screenshots (docs/Plan/lager-typen-projekte-plan.md).
+// Demo-Lager für lokales Testen und Screenshots (docs/seiten/lager.md).
 //
 //   DATABASE_URL=… pnpm demo:lager          # anlegen bzw. neu anlegen
 //   DATABASE_URL=… pnpm demo:lager --remove # wieder entfernen

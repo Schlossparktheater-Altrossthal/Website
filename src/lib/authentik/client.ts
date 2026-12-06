@@ -421,7 +421,7 @@ export async function sendAuthentikPasswordEmail(user: AuthentikUser): Promise<v
 /**
  * Markierung für den Authentik-Recovery-Flow: Konten mit `loginLink` richten
  * über den Link einen Passkey statt eines Passworts ein (Blueprint
- * theater-recovery-login-link, docs/Plan/regie-plan.md).
+ * theater-recovery-login-link, docs/regie-zugang.md).
  */
 async function setAuthentikLoginLinkFlag(user: AuthentikUser, enabled: boolean) {
   const current = (user.attributes?.mitgliederbereich ?? {}) as Record<string, unknown>;

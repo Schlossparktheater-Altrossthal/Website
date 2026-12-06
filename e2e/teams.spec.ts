@@ -45,7 +45,7 @@ test.describe("als admin", () => {
 
     await page.goto("/mitglieder/meine-gewerke");
     await requireProduction(page);
-    // Gewerke entstehen nur aus Blaupausen; fehlt eine, wird sie miterstellt (gewerke-plan.md E7).
+    // Gewerke entstehen nur aus Blaupausen; fehlt eine, wird sie miterstellt (docs/seiten/gewerke.md).
     await clickUntil(page.getByRole("button", { name: "Gewerk anlegen" }).first(), () =>
       expect(page.getByRole("radio", { name: "Neue Blaupause" })).toBeVisible({ timeout: 2_000 }),
     );

@@ -78,7 +78,7 @@ export default async function ProbePage({ params }: { params: Promise<{ eventId:
 }
 
 /**
- * Einstieg ins Skript (docs/Plan/skript-notizen-plan.md, Schritt 7): neueste freigegebene Fassung
+ * Einstieg ins Skript (docs/seiten/produktionen.md): neueste freigegebene Fassung
  * und welche Skript-Szene zu welcher Szene des Stücks gehört (über Titel/Nummer, keine feste
  * Kopplung).
  */

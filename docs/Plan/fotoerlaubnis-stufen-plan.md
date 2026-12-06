@@ -1,7 +1,7 @@
 # Plan: Fotoerlaubnis als Stufen – Profil, Onboarding, Verwaltung, Unterschrift
 
 Stand: 2026-10-03. Entschieden (E1–E6), nichts umgesetzt. Löst die frei pflegbaren Zwecke aus
-`docs/Plan/fotoerlaubnis-plan.md` ab. Checkliste am Ende wird gepflegt.
+dem umgesetzten Fotoerlaubnis-Plan (Git-Historie) ab. Checkliste am Ende wird gepflegt.
 
 ## Ziel
 

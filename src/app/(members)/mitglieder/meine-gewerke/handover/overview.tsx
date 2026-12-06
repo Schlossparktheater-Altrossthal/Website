@@ -52,7 +52,7 @@ export type WorkItem = {
 };
 
 /**
- * Reiter „Vor Ort“ (docs/Plan/uebergabe-plan.md, Teil 2): Hinweise, letzte Übergabe,
+ * Reiter „Vor Ort“ (docs/seiten/gewerke.md): Hinweise, letzte Übergabe,
  * was gerade läuft – mit Schritten zum direkten Abhaken – und was sich seit dem letzten
  * Besuch geändert hat.
  */

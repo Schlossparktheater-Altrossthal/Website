@@ -225,7 +225,7 @@ export async function loadDepartmentPortal(showId: string, slug: string, userId:
     .filter((entry) => entry.status === "requested")
     .map(toMember);
 
-  // Karten ohne eigenes Datum erben die Frist ihres Meilensteins (docs/Plan/projektplanung-plan.md).
+  // Karten ohne eigenes Datum erben die Frist ihres Meilensteins (docs/seiten/produktionen.md).
   const toTaskItem = ({
     id,
     title,

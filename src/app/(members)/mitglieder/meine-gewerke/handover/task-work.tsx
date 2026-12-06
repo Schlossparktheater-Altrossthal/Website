@@ -58,7 +58,7 @@ export type WorkPermissions = {
 };
 
 /**
- * Arbeitsblock einer Karte (docs/Plan/uebergabe-plan.md, Teil 2): Status, „Ich bin dran“,
+ * Arbeitsblock einer Karte (docs/seiten/gewerke.md): Status, „Ich bin dran“,
  * Achtung, Schritte, Notizen & Verlauf. Alles speichert sofort.
  */
 export function TaskWork({ work, perms }: { work: WorkState; perms: WorkPermissions }) {

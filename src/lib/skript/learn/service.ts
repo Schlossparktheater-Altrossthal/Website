@@ -9,7 +9,7 @@ import { tokenizeBlock } from "./chunks";
 import { REHEARSAL_HORIZON_DAYS, matchScenes, type StoredCard } from "./plan";
 import { applyReview, type CardState, type LearnRating } from "./schedule";
 
-/** Daten und Speichern des Lernmodus (docs/Plan/lernmodus-plan.md). */
+/** Daten und Speichern des Lernmodus (docs/seiten/produktionen.md). */
 
 export class ScriptLearnError extends Error {}
 

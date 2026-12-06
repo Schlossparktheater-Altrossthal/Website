@@ -14,7 +14,7 @@ import { submitReviewsAction } from "./actions";
 import { isSpoken } from "@/lib/skript/types";
 import { learnRoleIds } from "@/lib/skript/role-links";
 
-/** Zustand des Lernmodus im Browser (docs/Plan/lernmodus-plan.md). */
+/** Zustand des Lernmodus im Browser (docs/seiten/produktionen.md). */
 
 export type LearnSettings = {
   roleIds: string[];

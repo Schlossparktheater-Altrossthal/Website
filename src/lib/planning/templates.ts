@@ -3,7 +3,7 @@ import { z } from "zod";
 import { toDay } from "@/lib/planning/schedule";
 
 /**
- * Jahresvorlagen des Produktionsplans (docs/Plan/projektplanung-plan.md, Phase 6).
+ * Jahresvorlagen des Produktionsplans (docs/seiten/produktionen.md).
  *
  * Eine Vorlage speichert Meilensteine relativ zu Premiere, Endprobenwoche oder anderen
  * Einträgen der Vorlage. Feste Daten werden beim Speichern zur Premiere umgerechnet, damit sie
@@ -148,7 +148,7 @@ export function instantiateTemplate(
 }
 
 /**
- * Erster Vorschlag aus docs/Plan/projektplanung-plan.md („Offene Fragen“) – Daten sind
+ * Erster Vorschlag aus docs/seiten/produktionen.md („Offene Fragen“) – Daten sind
  * Schätzwerte und werden nach dem Übernehmen mit der Leitung angepasst.
  */
 export const SUGGESTED_TEMPLATE: { id: string; name: string; items: TemplateItem[] } = {

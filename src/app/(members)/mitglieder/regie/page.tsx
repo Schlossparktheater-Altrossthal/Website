@@ -45,7 +45,7 @@ export const metadata = { title: "Regie" };
 const newer = (date: Date | null | undefined, since: Date | null) =>
   Boolean(since && date && date > since);
 
-/** Regie-Dashboard (docs/Plan/regie-plan.md): Karten statt Menü, Handy zuerst. */
+/** Regie-Dashboard (docs/regie-zugang.md): Karten statt Menü, Handy zuerst. */
 export default async function DirectionDashboardPage({
   searchParams,
 }: {

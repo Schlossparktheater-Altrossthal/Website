@@ -1,8 +1,8 @@
 # Lager (`/mitglieder/lager`)
 
 Inventar für Technik, Kostüm, Requisite, Bühnenbau und Werkzeug. Plan und Entscheidungen:
-`docs/Plan/inventar-plan.md`, Desktop-Tabellen: `docs/Plan/lager-tabelle-plan.md`, Katalog und
-Merkmale: `docs/Plan/lager-kategorien-plan.md`, `docs/Plan/lager-merkmal-typen-plan.md`.
+`docs/seiten/lager.md`, Desktop-Tabellen: `docs/seiten/lager.md`, Katalog und
+Merkmale: `docs/seiten/lager.md`, `docs/seiten/lager.md`.
 
 ## Routen
 

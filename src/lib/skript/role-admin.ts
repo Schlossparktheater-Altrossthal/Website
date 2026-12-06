@@ -8,7 +8,7 @@ import { roleKey } from "./roles";
 import { blockText } from "./diff";
 
 /**
- * Reiter „Rollen“ im Skript (docs/Plan/skript-uebernahme-plan.md, Phase 2–3): Skript-Rollen
+ * Reiter „Rollen“ im Skript (docs/seiten/produktionen.md): Skript-Rollen
  * umbenennen, Art festlegen, mit Stück-Rollen verknüpfen, zusammenführen (mit Rückgängig) und
  * Gruppen pflegen. Ändert nur Zuordnungen, nie den Text einer Fassung (E5).
  */

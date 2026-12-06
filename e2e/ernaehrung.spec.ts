@@ -4,7 +4,7 @@ import { authFile } from "./env";
 import { clickUntil } from "./helpers";
 
 // Nutrition area of the own profile: dietary style with the vegetarian sub-form, aversions and
-// allergies incl. the allergen suggestions. See `docs/Plan/ernaehrung-allergien-plan.md`.
+// allergies incl. the allergen suggestions. See `docs/seiten/profil.md`.
 test.use({ storageState: authFile("member") });
 
 const AREA = "/mitglieder/profil?bereich=ernaehrung";

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { authFile } from "./env";
 import { clickUntil } from "./helpers";
 
-// E-Mail-Versand: Admin-Seite, Mail-Einstellungen im Profil, Abmelden (docs/Plan/email-plan.md).
+// E-Mail-Versand: Admin-Seite, Mail-Einstellungen im Profil, Abmelden.
 // Bewusst ohne Testmail: Die Testnutzer haben @example.com-Adressen.
 
 test.describe("als admin", () => {

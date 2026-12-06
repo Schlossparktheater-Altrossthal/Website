@@ -13,7 +13,7 @@ import { inventoryProductPath } from "@/lib/inventory/constants";
 import { requireInventoryAccess } from "@/lib/inventory/service";
 import { prisma } from "@/lib/prisma";
 
-/** Sets aus Artikeltypen (docs/Plan/lager-typen-projekte-plan.md, Phase 8). */
+/** Sets aus Artikeltypen (docs/seiten/lager.md). */
 
 const componentsSchema = z
   .array(

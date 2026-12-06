@@ -10,7 +10,7 @@ import {
   formatIsoTimeInTimeZone,
 } from "@/lib/format/date";
 
-/** Kartenbuchung (docs/Plan/kartenbuchung-plan.md). */
+/** Kartenbuchung. */
 export const TICKET_PERMISSION_KEYS = {
   manage: "PRIVATE.TICKETS.MANAGE",
   office: "PRIVATE.TICKETS.OFFICE",
