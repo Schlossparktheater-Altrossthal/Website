@@ -60,7 +60,18 @@ export const POST = withRoute(
       const payload = allowed.map((p) => ({ userId, date: p.date, reason, kind }));
       if (payload.length === 0) return NextResponse.json({ created: [], skipped });
 
-      await prisma.blockedDay.createMany({ data: payload, skipDuplicates: true });
+      // Vorhandene Tage (z. B. „bevorzugt“) bekommen den gewählten Zustand; „Notfall“ bleibt.
+      await prisma.$transaction([
+        prisma.blockedDay.createMany({ data: payload, skipDuplicates: true }),
+        prisma.blockedDay.updateMany({
+          where: {
+            userId,
+            date: { in: payload.map((p) => p.date) },
+            kind: { notIn: [kind, BlockedDayKind.EMERGENCY] },
+          },
+          data: { kind, reason },
+        }),
+      ]);
 
       const created = await prisma.blockedDay.findMany({
         where: { userId, date: { in: payload.map((p) => p.date) } },
